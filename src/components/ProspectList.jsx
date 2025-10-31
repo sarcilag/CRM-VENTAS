@@ -27,7 +27,7 @@ function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
               key={prospect.id} 
               onClick={() => onSelectProspect(prospect)}
               className={`p-4 hover:bg-gray-50 transition-colors cursor-pointer ${
-                selectedProspect?.id === prospect.id ? 'bg-green-50 border-l-4 border-green-600' : ''
+                selectedProspect?.id === prospect.id ? 'bg-green-50 !border-l-4 !border-l-green-600' : ''
               }`}
             >
               <div className="flex justify-between items-start">

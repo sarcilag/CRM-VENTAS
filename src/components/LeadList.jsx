@@ -102,7 +102,7 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
             key={lead.id} 
             onClick={() => onSelectLead(lead)}
             className={`p-4 hover:bg-gray-50 transition-colors cursor-pointer ${
-              selectedLead?.id === lead.id ? 'bg-blue-50 border-l-4 border-blue-600' : ''
+              selectedLead?.id === lead.id ? 'bg-blue-50 !border-l-4 !border-l-blue-600' : ''
             }`}
           >
             <div className="flex justify-between items-start">
