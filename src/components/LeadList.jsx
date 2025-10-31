@@ -5,16 +5,10 @@ import {
   validateProspectScore 
 } from '../services/validationService'
 import ValidationStatus from './ValidationStatus'
-import LeadDetails from './LeadDetails'
 
-function LeadList({ leads, onConvertToProspect, addToast }) {
+function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelectLead }) {
   const [validatingLeadId, setValidatingLeadId] = useState(null)
   const [validationStatuses, setValidationStatuses] = useState({})
-  const [expandedLeadId, setExpandedLeadId] = useState(null)
-
-  const toggleExpand = (leadId) => {
-    setExpandedLeadId(expandedLeadId === leadId ? null : leadId)
-  }
 
   const handleValidate = async (lead) => {
     setValidatingLeadId(lead.id)
@@ -106,30 +100,17 @@ function LeadList({ leads, onConvertToProspect, addToast }) {
         {leads.map(lead => (
           <div 
             key={lead.id} 
-            className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
+            onClick={() => onSelectLead(lead)}
+            className={`p-4 hover:bg-gray-50 transition-colors cursor-pointer ${
+              selectedLead?.id === lead.id ? 'bg-blue-50 border-l-4 border-blue-600' : ''
+            }`}
           >
             <div className="flex justify-between items-start">
               <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-sm font-semibold text-gray-900">
-                    {lead.firstName} {lead.lastName}
-                  </h3>
-                  <button
-                    onClick={() => toggleExpand(lead.id)}
-                    className="text-gray-400 hover:text-gray-600 text-xs"
-                    title={expandedLeadId === lead.id ? "Ocultar detalles" : "Ver detalles"}
-                  >
-                    {expandedLeadId === lead.id ? '▼' : '▶'}
-                  </button>
-                </div>
+                <h3 className="text-sm font-semibold text-gray-900">
+                  {lead.firstName} {lead.lastName}
+                </h3>
                 <p className="text-xs text-gray-500">{lead.email}</p>
-                
-                {expandedLeadId === lead.id && (
-                  <LeadDetails 
-                    lead={lead} 
-                    validationStatus={validationStatuses[lead.id]}
-                  />
-                )}
                 
                 <ValidationStatus status={validationStatuses[lead.id]} />
               </div>

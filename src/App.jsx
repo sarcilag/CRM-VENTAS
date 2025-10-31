@@ -13,6 +13,8 @@ function App() {
   const [prospects, setProspects] = useState(initialProspects)
   const [toasts, setToasts] = useState([])
   const [activeTab, setActiveTab] = useState('leads') // 'leads' o 'prospects'
+  const [selectedLead, setSelectedLead] = useState(null)
+  const [selectedProspect, setSelectedProspect] = useState(null)
 
   const addToast = (message, type = 'info') => {
     const id = Date.now()
@@ -61,13 +63,25 @@ function App() {
                 leads={leads} 
                 onConvertToProspect={handleConvertToProspect}
                 addToast={addToast}
+                selectedLead={selectedLead}
+                onSelectLead={setSelectedLead}
               />
-              <DetailPanel type="lead" />
+              <DetailPanel 
+                type="lead" 
+                selectedItem={selectedLead}
+              />
             </>
           ) : (
             <>
-              <ProspectList prospects={prospects} />
-              <DetailPanel type="prospect" />
+              <ProspectList 
+                prospects={prospects}
+                selectedProspect={selectedProspect}
+                onSelectProspect={setSelectedProspect}
+              />
+              <DetailPanel 
+                type="prospect" 
+                selectedItem={selectedProspect}
+              />
             </>
           )}
         </div>

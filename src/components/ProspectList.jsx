@@ -1,12 +1,6 @@
 import { useState } from 'react'
-import ProspectDetails from './ProspectDetails'
 
-function ProspectList({ prospects }) {
-  const [expandedProspectId, setExpandedProspectId] = useState(null)
-
-  const toggleExpand = (prospectId) => {
-    setExpandedProspectId(expandedProspectId === prospectId ? null : prospectId)
-  }
+function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
@@ -31,7 +25,10 @@ function ProspectList({ prospects }) {
           {prospects.map(prospect => (
             <div 
               key={prospect.id} 
-              className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
+              onClick={() => onSelectProspect(prospect)}
+              className={`p-4 hover:bg-gray-50 transition-colors cursor-pointer ${
+                selectedProspect?.id === prospect.id ? 'bg-green-50 border-l-4 border-green-600' : ''
+              }`}
             >
               <div className="flex justify-between items-start">
                 <div className="flex-1">
@@ -45,19 +42,8 @@ function ProspectList({ prospects }) {
                       </h3>
                       <p className="text-xs text-gray-500">ID: {prospect.nationalId}</p>
                     </div>
-                    <button
-                      onClick={() => toggleExpand(prospect.id)}
-                      className="text-gray-400 hover:text-gray-600 text-xs"
-                      title={expandedProspectId === prospect.id ? "Ocultar detalles" : "Ver detalles"}
-                    >
-                      {expandedProspectId === prospect.id ? '▼' : '▶'}
-                    </button>
                   </div>
                   <p className="text-xs text-gray-500 ml-10">{prospect.email}</p>
-                  
-                  {expandedProspectId === prospect.id && (
-                    <ProspectDetails prospect={prospect} />
-                  )}
                 </div>
                 <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">
                   {'>'}92
