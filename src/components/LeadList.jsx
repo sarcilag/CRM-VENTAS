@@ -7,7 +7,7 @@ import {
 import ValidationStatus from './ValidationStatus'
 import LeadDetails from './LeadDetails'
 
-function LeadList({ leads, onConvertToProspect }) {
+function LeadList({ leads, onConvertToProspect, addToast }) {
   const [validatingLeadId, setValidatingLeadId] = useState(null)
   const [validationStatuses, setValidationStatuses] = useState({})
   const [expandedLeadId, setExpandedLeadId] = useState(null)
@@ -18,6 +18,7 @@ function LeadList({ leads, onConvertToProspect }) {
 
   const handleValidate = async (lead) => {
     setValidatingLeadId(lead.id)
+    addToast(`Validando a ${lead.firstName} ${lead.lastName}...`, 'info')
     
     // Inicializar estado de validación
     setValidationStatuses(prev => ({
@@ -72,15 +73,18 @@ function LeadList({ leads, onConvertToProspect }) {
         // Si el score también pasó, convertir a prospecto
         if (scoreResult.success) {
           console.log('¡Todas las validaciones pasaron! Convirtiendo a prospecto...')
+          addToast('¡Todas las validaciones aprobadas!', 'success')
           setTimeout(() => {
             onConvertToProspect(lead.id)
           }, 1000) // Pequeño delay para que el usuario vea el éxito
         } else {
           console.log('Score no aprobado:', scoreResult)
+          addToast('Validación rechazada: Score insuficiente', 'error')
         }
 
       } else {
         console.log('Validación rechazada en pasos previos')
+        addToast('Validación rechazada: Falló en pasos previos', 'error')
       }
 
     } catch (error) {
