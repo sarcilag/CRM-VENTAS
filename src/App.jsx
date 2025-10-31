@@ -1,7 +1,8 @@
 import './index.css'
 import Header from './components/Header'
 import LeadList from './components/LeadList'
-import { leads } from './data/mockData'
+import ProspectList from './components/ProspectList'
+import { leads, prospects } from './data/mockData'
 
 function App() {
   return (
@@ -9,7 +10,10 @@ function App() {
       <Header />
       
       <main className="max-w-7xl mx-auto p-8">
-        <LeadList leads={leads} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <LeadList leads={leads} />
+          <ProspectList prospects={prospects} />
+        </div>
       </main>
     </div>
   )

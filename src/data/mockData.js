@@ -20,4 +20,14 @@ export const leads = [
   }
 ]
 
-export const prospects = []
+export const prospects = [
+  {
+    id: 101,
+    firstName: 'Carlos',
+    lastName: 'Rodríguez',
+    email: 'carlos.rodriguez@email.com',
+    nationalId: '11223344',
+    birthdate: '1988-03-10',
+    status: 'approved'
+  },
+]
