@@ -1,5 +1,7 @@
 import './index.css'
 import Header from './components/Header'
+import LeadList from './components/LeadList'
+import { leads } from './data/mockData'
 
 function App() {
   return (
@@ -7,14 +9,7 @@ function App() {
       <Header />
       
       <main className="max-w-7xl mx-auto p-8">
-        <div className="bg-white rounded-lg shadow p-6">
-          <p className="text-green-600 font-semibold">
-            ✅ Proyecto inicializado correctamente
-          </p>
-          <p className="text-gray-600 mt-2">
-            Header funcionando con TailwindCSS
-          </p>
-        </div>
+        <LeadList leads={leads} />
       </main>
     </div>
   )
