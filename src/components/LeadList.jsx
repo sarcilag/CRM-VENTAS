@@ -95,32 +95,35 @@ function LeadList({ leads, onConvertToProspect, addToast }) {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-xl font-bold text-gray-800 mb-4">
-        Leads ({leads.length})
-      </h2>
+    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+          👥 Leads
+          <span className="ml-auto bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full text-xs">{leads.length}</span>
+        </h2>
+      </div>
       
-      <div className="space-y-3">
+      <div className="divide-y divide-gray-200">
         {leads.map(lead => (
           <div 
             key={lead.id} 
-            className="border border-gray-200 rounded p-4 hover:bg-gray-50 transition-colors"
+            className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
           >
             <div className="flex justify-between items-start">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-semibold text-gray-900">
+                  <h3 className="text-sm font-semibold text-gray-900">
                     {lead.firstName} {lead.lastName}
                   </h3>
                   <button
                     onClick={() => toggleExpand(lead.id)}
-                    className="px-2 py-1 text-xs text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                    className="text-gray-400 hover:text-gray-600 text-xs"
                     title={expandedLeadId === lead.id ? "Ocultar detalles" : "Ver detalles"}
                   >
-                    {expandedLeadId === lead.id ? '▼ Ocultar' : '▶ Ver más'}
+                    {expandedLeadId === lead.id ? '▼' : '▶'}
                   </button>
                 </div>
-                <p className="text-sm text-gray-600">{lead.email}</p>
+                <p className="text-xs text-gray-500">{lead.email}</p>
                 
                 {expandedLeadId === lead.id && (
                   <LeadDetails 
@@ -132,13 +135,13 @@ function LeadList({ leads, onConvertToProspect, addToast }) {
                 <ValidationStatus status={validationStatuses[lead.id]} />
               </div>
               <div className="flex flex-col items-end gap-2">
-                <span className="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">
+                <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded font-medium">
                   {lead.status}
                 </span>
                 <button
                   onClick={() => handleValidate(lead)}
                   disabled={validatingLeadId === lead.id}
-                  className="px-4 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  className="px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                 >
                   {validatingLeadId === lead.id ? 'Validando...' : 'Validar'}
                 </button>
