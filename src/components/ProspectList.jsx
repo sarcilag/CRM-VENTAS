@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Mail, Phone, Clock } from 'lucide-react'
 
 function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
 
@@ -32,7 +33,7 @@ function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
             >
               <div className="flex justify-between items-start">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 mb-2">
                     <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center text-xs font-semibold">
                       {prospect.firstName[0]}{prospect.lastName[0]}
                     </div>
@@ -43,10 +44,23 @@ function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
                       <p className="text-xs text-gray-500">ID: {prospect.nationalId}</p>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-500 ml-10">{prospect.email}</p>
+                  <div className="ml-10 space-y-1">
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                      <Mail className="w-3 h-3" />
+                      <span>{prospect.email}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                      <Phone className="w-3 h-3" />
+                      <span>{prospect.phone}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                      <Clock className="w-3 h-3" />
+                      <span>{prospect.createdAt}</span>
+                    </div>
+                  </div>
                 </div>
                 <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">
-                  {'>'}92
+                  {'>'}{prospect.score || 60}
                 </span>
               </div>
             </div>

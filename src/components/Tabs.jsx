@@ -1,3 +1,5 @@
+import { Users, UserCheck } from 'lucide-react'
+
 function Tabs({ activeTab, onTabChange, leadsCount, prospectsCount }) {
   return (
     <div className="flex gap-2 mb-6">
@@ -9,7 +11,8 @@ function Tabs({ activeTab, onTabChange, leadsCount, prospectsCount }) {
             : 'bg-transparent text-gray-600 hover:bg-gray-100'
         }`}
       >
-        👥 Leads
+        <Users className="w-4 h-4" />
+        Leads
         <span className={`px-2 py-0.5 rounded-full text-xs ${
           activeTab === 'leads' ? 'bg-gray-200 text-gray-700' : 'bg-gray-200 text-gray-600'
         }`}>
@@ -25,7 +28,8 @@ function Tabs({ activeTab, onTabChange, leadsCount, prospectsCount }) {
             : 'bg-transparent text-gray-600 hover:bg-gray-100'
         }`}
       >
-        👤 Prospectos
+        <UserCheck className="w-4 h-4" />
+        Prospectos
         <span className={`px-2 py-0.5 rounded-full text-xs ${
           activeTab === 'prospects' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
         }`}>

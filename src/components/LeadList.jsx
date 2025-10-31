@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Mail, Phone, Clock } from 'lucide-react'
 import { 
   validateNationalRegistry, 
   validateJudicialRecords, 
@@ -69,7 +70,7 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
           console.log('¡Todas las validaciones pasaron! Convirtiendo a prospecto...')
           addToast('¡Todas las validaciones aprobadas!', 'success')
           setTimeout(() => {
-            onConvertToProspect(lead.id)
+            onConvertToProspect(lead.id, scoreResult.score)
           }, 1000) // Pequeño delay para que el usuario vea el éxito
         } else {
           console.log('Score no aprobado:', scoreResult)
@@ -107,10 +108,31 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
           >
             <div className="flex justify-between items-start">
               <div className="flex-1">
-                <h3 className="text-sm font-semibold text-gray-900">
-                  {lead.firstName} {lead.lastName}
-                </h3>
-                <p className="text-xs text-gray-500">{lead.email}</p>
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-semibold">
+                    {lead.firstName[0]}{lead.lastName[0]}
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-semibold text-gray-900">
+                      {lead.firstName} {lead.lastName}
+                    </h3>
+                    <p className="text-xs text-gray-500">ID: {lead.nationalId}</p>
+                  </div>
+                </div>
+                <div className="ml-10 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <Mail className="w-3 h-3" />
+                    <span>{lead.email}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <Phone className="w-3 h-3" />
+                    <span>{lead.phone}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <Clock className="w-3 h-3" />
+                    <span>{lead.createdAt}</span>
+                  </div>
+                </div>
                 
                 <ValidationStatus status={validationStatuses[lead.id]} />
               </div>

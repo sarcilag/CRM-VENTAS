@@ -25,7 +25,7 @@ function App() {
     setToasts(prev => prev.filter(toast => toast.id !== id))
   }
 
-  const handleConvertToProspect = (leadId) => {
+  const handleConvertToProspect = (leadId, score) => {
     // Encontrar el lead
     const lead = leads.find(l => l.id === leadId)
     if (!lead) return
@@ -41,7 +41,7 @@ function App() {
     // Agregar a prospects
     setProspects(prevProspects => [
       ...prevProspects,
-      { ...lead, status: 'approved' }
+      { ...lead, status: 'approved', score: score || 60 }
     ])
 
     // Mostrar notificación de éxito

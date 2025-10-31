@@ -1,3 +1,5 @@
+import { Mail, Phone, Calendar, User, CheckCircle2 } from 'lucide-react'
+
 function DetailPanel({ type = 'lead', selectedItem }) {
   const config = {
     lead: {
@@ -18,7 +20,9 @@ function DetailPanel({ type = 'lead', selectedItem }) {
     return (
       <div className="bg-white rounded-lg border border-gray-200 p-8">
         <div className="flex flex-col items-center justify-center h-full text-center">
-          <div className="text-6xl mb-4 text-gray-300">{icon}</div>
+          <div className="text-gray-300 mb-4">
+            <User className="w-16 h-16 mx-auto" />
+          </div>
           <h3 className="text-lg font-semibold text-gray-700 mb-2">{title}</h3>
           <p className="text-sm text-gray-500 max-w-md">{description}</p>
         </div>
@@ -48,19 +52,36 @@ function DetailPanel({ type = 'lead', selectedItem }) {
         </div>
 
         <div className="space-y-4">
-          <div>
-            <label className="text-xs font-medium text-gray-500 uppercase">Email</label>
-            <p className="text-sm text-gray-900 mt-1">{selectedItem.email}</p>
+          <div className="flex items-center gap-2">
+            <Mail className="w-4 h-4 text-gray-400" />
+            <div className="flex-1">
+              <label className="text-xs font-medium text-gray-500 uppercase">Email</label>
+              <p className="text-sm text-gray-900 mt-0.5">{selectedItem.email}</p>
+            </div>
           </div>
           
-          <div>
-            <label className="text-xs font-medium text-gray-500 uppercase">ID Nacional</label>
-            <p className="text-sm text-gray-900 mt-1">{selectedItem.nationalId}</p>
+          <div className="flex items-center gap-2">
+            <Phone className="w-4 h-4 text-gray-400" />
+            <div className="flex-1">
+              <label className="text-xs font-medium text-gray-500 uppercase">Teléfono</label>
+              <p className="text-sm text-gray-900 mt-0.5">{selectedItem.phone}</p>
+            </div>
           </div>
           
-          <div>
-            <label className="text-xs font-medium text-gray-500 uppercase">Fecha de Nacimiento</label>
-            <p className="text-sm text-gray-900 mt-1">{selectedItem.birthdate}</p>
+          <div className="flex items-center gap-2">
+            <User className="w-4 h-4 text-gray-400" />
+            <div className="flex-1">
+              <label className="text-xs font-medium text-gray-500 uppercase">ID Nacional</label>
+              <p className="text-sm text-gray-900 mt-0.5">{selectedItem.nationalId}</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <Calendar className="w-4 h-4 text-gray-400" />
+            <div className="flex-1">
+              <label className="text-xs font-medium text-gray-500 uppercase">Fecha de Nacimiento</label>
+              <p className="text-sm text-gray-900 mt-0.5">{selectedItem.birthdate}</p>
+            </div>
           </div>
           
           <div>
@@ -83,15 +104,15 @@ function DetailPanel({ type = 'lead', selectedItem }) {
               </label>
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-green-600">✓</span>
+                  <CheckCircle2 className="w-4 h-4 text-green-600" />
                   <span className="text-gray-700">Registro Nacional</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-green-600">✓</span>
+                  <CheckCircle2 className="w-4 h-4 text-green-600" />
                   <span className="text-gray-700">Sin antecedentes judiciales</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-green-600">✓</span>
+                  <CheckCircle2 className="w-4 h-4 text-green-600" />
                   <span className="text-gray-700">Score interno: {'>'} 60</span>
                 </div>
               </div>
