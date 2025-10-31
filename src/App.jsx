@@ -35,18 +35,24 @@ function App() {
       setSelectedLead(null)
     }
 
+    // Crear el nuevo prospecto
+    const newProspect = { ...lead, status: 'approved', score: score || 60 }
+
     // Remover de leads
     setLeads(prevLeads => prevLeads.filter(l => l.id !== leadId))
     
-    // Agregar a prospects
-    setProspects(prevProspects => [
-      ...prevProspects,
-      { ...lead, status: 'approved', score: score || 60 }
-    ])
+    // Agregar a prospects al inicio de la lista
+    setProspects(prevProspects => [newProspect, ...prevProspects])
 
     // Mostrar notificación de éxito
     addToast(`¡${lead.firstName} ${lead.lastName} convertido a prospecto!`, 'success')
     console.log('Lead convertido a prospecto:', lead)
+
+    // Cambiar a la pestaña de prospectos después de 2 segundos
+    setTimeout(() => {
+      setActiveTab('prospects')
+      setSelectedProspect(newProspect)
+    }, 2000)
   }
 
   return (
