@@ -1,21 +1,21 @@
 import './index.css'
+import Header from './components/Header'
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          CRM de Ventas
-        </h1>
-        <p className="text-lg text-gray-600">
-          Sistema de gestión de leads y prospectos
-        </p>
-        <div className="mt-8 p-6 bg-white rounded-lg shadow">
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+      
+      <main className="max-w-7xl mx-auto p-8">
+        <div className="bg-white rounded-lg shadow p-6">
           <p className="text-green-600 font-semibold">
-            ✅ Proyecto inicializado correctamente con Vite + React + TailwindCSS
+            ✅ Proyecto inicializado correctamente
+          </p>
+          <p className="text-gray-600 mt-2">
+            Header funcionando con TailwindCSS
           </p>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
