@@ -30,6 +30,11 @@ function App() {
     const lead = leads.find(l => l.id === leadId)
     if (!lead) return
 
+    // Si el lead convertido es el seleccionado, limpiar la selección
+    if (selectedLead?.id === leadId) {
+      setSelectedLead(null)
+    }
+
     // Remover de leads
     setLeads(prevLeads => prevLeads.filter(l => l.id !== leadId))
     
