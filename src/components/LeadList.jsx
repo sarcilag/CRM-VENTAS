@@ -5,10 +5,16 @@ import {
   validateProspectScore 
 } from '../services/validationService'
 import ValidationStatus from './ValidationStatus'
+import LeadDetails from './LeadDetails'
 
 function LeadList({ leads, onConvertToProspect }) {
   const [validatingLeadId, setValidatingLeadId] = useState(null)
   const [validationStatuses, setValidationStatuses] = useState({})
+  const [expandedLeadId, setExpandedLeadId] = useState(null)
+
+  const toggleExpand = (leadId) => {
+    setExpandedLeadId(expandedLeadId === leadId ? null : leadId)
+  }
 
   const handleValidate = async (lead) => {
     setValidatingLeadId(lead.id)
@@ -94,17 +100,30 @@ function LeadList({ leads, onConvertToProspect }) {
         {leads.map(lead => (
           <div 
             key={lead.id} 
-            className="border border-gray-200 rounded p-4 hover:bg-gray-50"
+            className="border border-gray-200 rounded p-4 hover:bg-gray-50 transition-colors"
           >
             <div className="flex justify-between items-start">
               <div className="flex-1">
-                <h3 className="font-semibold text-gray-900">
-                  {lead.firstName} {lead.lastName}
-                </h3>
+                <div className="flex items-center gap-2 mb-1">
+                  <h3 className="font-semibold text-gray-900">
+                    {lead.firstName} {lead.lastName}
+                  </h3>
+                  <button
+                    onClick={() => toggleExpand(lead.id)}
+                    className="px-2 py-1 text-xs text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                    title={expandedLeadId === lead.id ? "Ocultar detalles" : "Ver detalles"}
+                  >
+                    {expandedLeadId === lead.id ? '▼ Ocultar' : '▶ Ver más'}
+                  </button>
+                </div>
                 <p className="text-sm text-gray-600">{lead.email}</p>
-                <p className="text-xs text-gray-500 mt-1">
-                  ID: {lead.nationalId}
-                </p>
+                
+                {expandedLeadId === lead.id && (
+                  <LeadDetails 
+                    lead={lead} 
+                    validationStatus={validationStatuses[lead.id]}
+                  />
+                )}
                 
                 <ValidationStatus status={validationStatuses[lead.id]} />
               </div>
