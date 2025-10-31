@@ -8,11 +8,12 @@ import {
 import ValidationStatus from './ValidationStatus'
 
 function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelectLead }) {
-  const [validatingLeadId, setValidatingLeadId] = useState(null)
+  const [validatingLeads, setValidatingLeads] = useState({}) // Cambiado a objeto para múltiples validaciones
   const [validationStatuses, setValidationStatuses] = useState({})
 
   const handleValidate = async (lead) => {
-    setValidatingLeadId(lead.id)
+    // Marcar este lead como validando
+    setValidatingLeads(prev => ({ ...prev, [lead.id]: true }))
     addToast(`Validando a ${lead.firstName} ${lead.lastName}...`, 'info')
     
     // Inicializar estado de validación
@@ -85,7 +86,12 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
     } catch (error) {
       console.error('Error en validación:', error)
     } finally {
-      setValidatingLeadId(null)
+      // Desmarcar este lead como validando
+      setValidatingLeads(prev => {
+        const newState = { ...prev }
+        delete newState[lead.id]
+        return newState
+      })
     }
   }
 
@@ -142,10 +148,10 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
                 </span>
                 <button
                   onClick={() => handleValidate(lead)}
-                  disabled={validatingLeadId === lead.id}
+                  disabled={validatingLeads[lead.id]}
                   className="px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                 >
-                  {validatingLeadId === lead.id ? 'Validando...' : 'Validar'}
+                  {validatingLeads[lead.id] ? 'Validando...' : 'Validar'}
                 </button>
               </div>
             </div>
