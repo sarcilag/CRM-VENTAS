@@ -1,16 +1,37 @@
-# React + Vite
+# CRM de Ventas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de gestión de leads y conversión a prospectos con validaciones automatizadas.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** con JavaScript (sin TypeScript)
+- **Vite** como build tool
+- **TailwindCSS 3.4** para estilos (sin frameworks CSS)
 
-## React Compiler
+## 📝 Decisiones de Desarrollo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Fase 1: Inicialización del Proyecto
+- ✅ Usar JavaScript en lugar de TypeScript para simplicidad
+- ✅ Configurar TailwindCSS v3.4 (compatible con PostCSS)
+- ✅ Configurar alias `@` en Vite para imports limpios
+- ✅ Puerto 3000 para desarrollo
 
-## Expanding the ESLint configuration
+### Fase 2: Estructura Base
+- ✅ Crear componente `Header` simple para verificar TailwindCSS
+- ✅ Estructura de carpetas: `components/`, `data/`, `styles/`
+- ✅ Datos mock con 2 leads de ejemplo
+- ✅ Componente `LeadList` para mostrar leads en cards
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Fase 3: Sistema de Validaciones (En Progreso)
+- 🔄 Agregar botón "Validar" a cada lead
+- Implementar validaciones simuladas
+- Mostrar estado de validación
+
+## 🏃 Ejecutar el Proyecto
+
+```bash
+npm install
+npm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
