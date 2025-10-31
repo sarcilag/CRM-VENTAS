@@ -29,7 +29,12 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Ejecutar validaciones en paralelo (registro + antecedentes)
 - ✅ Mostrar resultados de cada validación en tiempo real
 - ✅ Ejecutar validación de score solo si las 2 primeras pasan
-- 🔄 Convertir lead a prospecto si todas las validaciones pasan
+- ✅ Convertir lead a prospecto automáticamente si todas pasan
+
+### Fase 4: Gestión de Prospectos
+- ✅ Crear componente ProspectList
+- ✅ Mostrar leads y prospectos en columnas separadas
+- ✅ Mover lead a prospectos al aprobar validaciones
 
 ## 🏃 Ejecutar el Proyecto
 
