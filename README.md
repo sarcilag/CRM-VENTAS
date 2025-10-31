@@ -23,9 +23,11 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Componente `LeadList` para mostrar leads en cards
 
 ### Fase 3: Sistema de Validaciones (En Progreso)
-- 🔄 Agregar botón "Validar" a cada lead
-- Implementar validaciones simuladas
-- Mostrar estado de validación
+- ✅ Agregar botón "Validar" a cada lead
+- ✅ Crear servicio de validaciones simuladas (3 funciones async)
+- ✅ Mostrar estado "Validando..." con botón deshabilitado
+- 🔄 Ejecutar validaciones en paralelo (registro + antecedentes)
+- Mostrar resultados de cada validación
 
 ## 🏃 Ejecutar el Proyecto
 
