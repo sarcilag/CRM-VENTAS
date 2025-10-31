@@ -36,11 +36,12 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Mostrar leads y prospectos en columnas separadas
 - ✅ Mover lead a prospectos al aprobar validaciones
 
-### Fase 5: Detalles de Leads
+### Fase 5: Detalles de Leads y Prospectos
 - ✅ Crear componente LeadDetails expandible
+- ✅ Crear componente ProspectDetails expandible
 - ✅ Mostrar información completa (fecha nacimiento, ID, email, estado)
 - ✅ Mostrar historial de validaciones con íconos
-- ✅ Botón para expandir/colapsar detalles
+- ✅ Botones para expandir/colapsar detalles en ambas listas
 
 ## 🏃 Ejecutar el Proyecto
 
