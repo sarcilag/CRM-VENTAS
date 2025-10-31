@@ -1,7 +1,22 @@
+import { useState } from 'react'
+import { 
+  validateNationalRegistry, 
+  validateJudicialRecords, 
+  validateProspectScore 
+} from '../services/validationService'
+
 function LeadList({ leads }) {
-  const handleValidate = (leadId) => {
-    console.log('Validando lead:', leadId)
-    // TODO: implementar validación
+  const [validatingLeadId, setValidatingLeadId] = useState(null)
+
+  const handleValidate = async (leadId) => {
+    setValidatingLeadId(leadId)
+    console.log('Iniciando validación del lead:', leadId)
+    
+    // TODO: ejecutar validaciones
+    
+    setTimeout(() => {
+      setValidatingLeadId(null)
+    }, 3000)
   }
 
   return (
@@ -32,9 +47,10 @@ function LeadList({ leads }) {
                 </span>
                 <button
                   onClick={() => handleValidate(lead.id)}
-                  className="px-4 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors"
+                  disabled={validatingLeadId === lead.id}
+                  className="px-4 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
-                  Validar
+                  {validatingLeadId === lead.id ? 'Validando...' : 'Validar'}
                 </button>
               </div>
             </div>
