@@ -58,7 +58,7 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Efectos hover con transformaciones y sombras
 - ✅ Títulos con barras de color laterales
 - ✅ Badges con gradientes y sombras
-- ✅ Fondo de aplicación con gradiente sutil
+- ✅ Fondo de aplicación con gradiente
 - ✅ Transiciones suaves en todos los elementos interactivos
 
 ## 🏃 Ejecutar el Proyecto

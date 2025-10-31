@@ -1,13 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 function Toast({ message, type = 'info', onClose }) {
+  const onCloseRef = useRef(onClose)
+  
+  // Mantener la referencia actualizada
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      onClose()
-    }, 4000) // Auto-dismiss después de 4 segundos
+      onCloseRef.current()
+    }, 3000) // Auto-dismiss después de 3 segundos
 
     return () => clearTimeout(timer)
-  }, [onClose])
+  }, []) // Sin dependencias - se ejecuta solo una vez al montar
 
   const typeStyles = {
     success: 'bg-green-500 text-white',
