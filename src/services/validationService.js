@@ -9,8 +9,8 @@ const simulateExternalCall = (delay = 1000) => {
 export const validateNationalRegistry = async (lead) => {
   await simulateExternalCall(1500)
   
-  // Simulación: 80% de probabilidad de éxito
-  const isValid = Math.random() > 0.2
+  // Simulación: 90% de probabilidad de éxito
+  const isValid = Math.random() > 0.1
   
   return {
     success: isValid,
@@ -24,8 +24,8 @@ export const validateNationalRegistry = async (lead) => {
 export const validateJudicialRecords = async (lead) => {
   await simulateExternalCall(1200)
   
-  // Simulación: 90% sin antecedentes
-  const hasNoRecords = Math.random() > 0.1
+  // Simulación: 95% sin antecedentes
+  const hasNoRecords = Math.random() > 0.05
   
   return {
     success: hasNoRecords,
@@ -39,8 +39,8 @@ export const validateJudicialRecords = async (lead) => {
 export const validateProspectScore = async (lead, previousResults) => {
   await simulateExternalCall(1000)
   
-  // Genera score aleatorio entre 0 y 100
-  const score = Math.floor(Math.random() * 101)
+  // Genera score con distribución más favorable (60-100)
+  const score = Math.floor(Math.random() * 41) + 60 // Entre 60 y 100
   const isValid = score > 60
   
   return {
