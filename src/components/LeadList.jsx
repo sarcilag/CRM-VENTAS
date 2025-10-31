@@ -97,9 +97,8 @@ function LeadList({ leads, onConvertToProspect, addToast }) {
   return (
     <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
       <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-        <h2 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-          👥 Leads
-          <span className="ml-auto bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full text-xs">{leads.length}</span>
+        <h2 className="text-sm font-semibold text-gray-700">
+          Lista de Leads
         </h2>
       </div>
       

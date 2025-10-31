@@ -11,20 +11,19 @@ function ProspectList({ prospects }) {
   return (
     <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
       <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-        <h2 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-          👤 Prospectos
-          <span className="ml-auto bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs">{prospects.length}</span>
+        <h2 className="text-sm font-semibold text-gray-700">
+          Lista de Prospectos
         </h2>
       </div>
       
       {prospects.length === 0 ? (
         <div className="text-center py-16 px-4">
-          <div className="text-4xl mb-3 text-gray-300">�</div>
+          <div className="text-4xl mb-3 text-gray-300">📋</div>
           <p className="text-sm text-gray-500">
-            Seleccione un prospecto
+            No hay prospectos aún
           </p>
           <p className="text-xs text-gray-400 mt-1">
-            Haga clic en un prospecto de la lista para ver sus detalles de validación y calificación
+            Valida leads para convertirlos en prospectos
           </p>
         </div>
       ) : (
