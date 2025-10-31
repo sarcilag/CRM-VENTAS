@@ -6,7 +6,7 @@ import {
 } from '../services/validationService'
 import ValidationStatus from './ValidationStatus'
 
-function LeadList({ leads }) {
+function LeadList({ leads, onConvertToProspect }) {
   const [validatingLeadId, setValidatingLeadId] = useState(null)
   const [validationStatuses, setValidationStatuses] = useState({})
 
@@ -63,7 +63,16 @@ function LeadList({ leads }) {
           }
         }))
 
-        console.log('Validación completa:', scoreResult)
+        // Si el score también pasó, convertir a prospecto
+        if (scoreResult.success) {
+          console.log('¡Todas las validaciones pasaron! Convirtiendo a prospecto...')
+          setTimeout(() => {
+            onConvertToProspect(lead.id)
+          }, 1000) // Pequeño delay para que el usuario vea el éxito
+        } else {
+          console.log('Score no aprobado:', scoreResult)
+        }
+
       } else {
         console.log('Validación rechazada en pasos previos')
       }
