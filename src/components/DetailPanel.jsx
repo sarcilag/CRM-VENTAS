@@ -1,6 +1,6 @@
 import { Mail, Phone, Calendar, User, CheckCircle2 } from 'lucide-react'
 
-function DetailPanel({ type = 'lead', selectedItem }) {
+function DetailPanel({ type = 'lead', selectedItem, onValidate }) {
   const config = {
     lead: {
       icon: '👤',
@@ -51,50 +51,47 @@ function DetailPanel({ type = 'lead', selectedItem }) {
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Mail className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <div className="flex-1">
-              <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Email</label>
-              <p className="text-sm text-gray-900 dark:text-white mt-0.5">{selectedItem.email}</p>
+        <div className="space-y-3">
+          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+            <div className="flex items-start gap-3">
+              <Mail className="w-5 h-5 text-gray-400 dark:text-gray-500 mt-0.5" />
+              <div className="flex-1">
+                <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase block mb-1">Email</label>
+                <p className="text-sm text-gray-900 dark:text-white">{selectedItem.email}</p>
+              </div>
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
-            <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <div className="flex-1">
-              <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Teléfono</label>
-              <p className="text-sm text-gray-900 dark:text-white mt-0.5">{selectedItem.phone}</p>
+          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+            <div className="flex items-start gap-3">
+              <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500 mt-0.5" />
+              <div className="flex-1">
+                <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase block mb-1">Teléfono</label>
+                <p className="text-sm text-gray-900 dark:text-white">{selectedItem.phone}</p>
+              </div>
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
-            <User className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <div className="flex-1">
-              <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">ID Nacional</label>
-              <p className="text-sm text-gray-900 dark:text-white mt-0.5">{selectedItem.nationalId}</p>
+          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+            <div className="flex items-start gap-3">
+              <Calendar className="w-5 h-5 text-gray-400 dark:text-gray-500 mt-0.5" />
+              <div className="flex-1">
+                <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase block mb-1">Fecha de Creación</label>
+                <p className="text-sm text-gray-900 dark:text-white">{selectedItem.createdAt}</p>
+              </div>
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-            <div className="flex-1">
-              <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Fecha de Nacimiento</label>
-              <p className="text-sm text-gray-900 dark:text-white mt-0.5">{selectedItem.birthdate}</p>
+          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+            <div className="flex items-start gap-3">
+              <User className="w-5 h-5 text-gray-400 dark:text-gray-500 mt-0.5" />
+              <div className="flex-1">
+                <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase block mb-1">Estado</label>
+                <p className="text-sm text-gray-900 dark:text-white">
+                  {selectedItem.status === 'approved' ? 'Pendiente de validación' : 'Pendiente de validación'}
+                </p>
+              </div>
             </div>
-          </div>
-          
-          <div>
-            <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Estado</label>
-            <p className="text-sm text-gray-900 dark:text-white mt-1">
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                selectedItem.status === 'approved' 
-                  ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300' 
-                  : 'bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300'
-              }`}>
-                {selectedItem.status}
-              </span>
-            </p>
           </div>
 
           {type === 'prospect' && (
@@ -117,6 +114,15 @@ function DetailPanel({ type = 'lead', selectedItem }) {
                 </div>
               </div>
             </div>
+          )}
+
+          {type === 'lead' && onValidate && (
+            <button
+              onClick={() => onValidate(selectedItem)}
+              className="w-full mt-6 py-3 bg-gray-900 dark:bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors"
+            >
+              Validar Elegibilidad
+            </button>
           )}
         </div>
       </div>
