@@ -96,20 +96,20 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
   }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-      <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-        <h2 className="text-sm font-semibold text-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden transition-colors">
+      <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
           Lista de Leads
         </h2>
       </div>
       
-      <div className="divide-y divide-gray-200">
+      <div className="divide-y divide-gray-200 dark:divide-gray-700">
         {leads.map(lead => (
           <div 
             key={lead.id} 
             onClick={() => onSelectLead(lead)}
-            className={`p-4 hover:bg-gray-50 transition-colors cursor-pointer ${
-              selectedLead?.id === lead.id ? 'bg-blue-50 !border-l-4 !border-l-blue-600' : ''
+            className={`p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
+              selectedLead?.id === lead.id ? 'bg-blue-50 dark:bg-blue-900/20 !border-l-4 !border-l-blue-600' : ''
             }`}
           >
             <div className="flex justify-between items-start">
@@ -119,22 +119,22 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
                     {lead.firstName[0]}{lead.lastName[0]}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-sm font-semibold text-gray-900">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                       {lead.firstName} {lead.lastName}
                     </h3>
-                    <p className="text-xs text-gray-500">ID: {lead.nationalId}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">ID: {lead.nationalId}</p>
                   </div>
                 </div>
                 <div className="ml-10 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                     <Mail className="w-3 h-3" />
                     <span>{lead.email}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                     <Phone className="w-3 h-3" />
                     <span>{lead.phone}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                     <Clock className="w-3 h-3" />
                     <span>{lead.createdAt}</span>
                   </div>
@@ -143,13 +143,13 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
                 <ValidationStatus status={validationStatuses[lead.id]} />
               </div>
               <div className="flex flex-col items-end gap-2">
-                <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded font-medium">
+                <span className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300 text-xs rounded font-medium">
                   {lead.status}
                 </span>
                 <button
                   onClick={() => handleValidate(lead)}
                   disabled={validatingLeads[lead.id]}
-                  className="px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white text-xs font-medium rounded transition-colors disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
                 >
                   {validatingLeads[lead.id] ? 'Validando...' : 'Validar'}
                 </button>

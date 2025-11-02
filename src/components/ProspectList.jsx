@@ -4,31 +4,31 @@ import { Mail, Phone, Clock } from 'lucide-react'
 function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-      <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-        <h2 className="text-sm font-semibold text-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden transition-colors">
+      <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
           Lista de Prospectos
         </h2>
       </div>
       
       {prospects.length === 0 ? (
         <div className="text-center py-16 px-4">
-          <div className="text-4xl mb-3 text-gray-300">📋</div>
-          <p className="text-sm text-gray-500">
+          <div className="text-4xl mb-3 text-gray-300 dark:text-gray-600">📋</div>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             No hay prospectos aún
           </p>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
             Valida leads para convertirlos en prospectos
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-gray-200">
+        <div className="divide-y divide-gray-200 dark:divide-gray-700">
           {prospects.map(prospect => (
             <div 
               key={prospect.id} 
               onClick={() => onSelectProspect(prospect)}
-              className={`p-4 hover:bg-gray-50 transition-colors cursor-pointer ${
-                selectedProspect?.id === prospect.id ? 'bg-green-50 !border-l-4 !border-l-green-600' : ''
+              className={`p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
+                selectedProspect?.id === prospect.id ? 'bg-green-50 dark:bg-green-900/20 !border-l-4 !border-l-green-600' : ''
               }`}
             >
               <div className="flex justify-between items-start">
@@ -38,28 +38,28 @@ function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
                       {prospect.firstName[0]}{prospect.lastName[0]}
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-sm font-semibold text-gray-900">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                         {prospect.firstName} {prospect.lastName}
                       </h3>
-                      <p className="text-xs text-gray-500">ID: {prospect.nationalId}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">ID: {prospect.nationalId}</p>
                     </div>
                   </div>
                   <div className="ml-10 space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                       <Mail className="w-3 h-3" />
                       <span>{prospect.email}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                       <Phone className="w-3 h-3" />
                       <span>{prospect.phone}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                       <Clock className="w-3 h-3" />
                       <span>{prospect.createdAt}</span>
                     </div>
                   </div>
                 </div>
-                <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">
+                <span className="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs rounded font-medium">
                   {'>'}{prospect.score || 60}
                 </span>
               </div>
