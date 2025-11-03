@@ -121,6 +121,8 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Deploy exitoso en https://santiago-arcilag.github.io/CRM-VENTAS/#/
 - ✅ Pipeline de linting con GitHub Actions
 - ✅ Meta tags Open Graph y Twitter Card para compartir
+- ✅ Pipeline de testing en paralelo con linting
+- ✅ Build se cancela si lint o tests fallan
 
 ### Fase 14: Búsqueda y Filtrado
 - ✅ Componente SearchBar reutilizable
@@ -188,10 +190,13 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Instalar dependencias de testing (Vitest, Testing Library, jsdom)
 - ✅ Configurar Vitest en vite.config.js
 - ✅ Crear setup file en `src/test/setup.js`
-- ✅ Configurar scripts de testing en package.json
+- ✅ Configurar scripts de testing en package.json (test, test:ui, test:run)
 - ✅ Crear test de Avatar para validar configuración
 - ✅ Verificar que todos los tests pasen correctamente
 - ✅ 5 tests básicos implementados (render, sizes, colors)
+- ✅ Integrar tests en pipeline de CI/CD
+- ✅ Ejecutar tests en paralelo con linting
+- ✅ Cancelar build/deploy si tests o lint fallan
 
 ## 🎨 Decisiones de Arquitectura
 
@@ -273,4 +278,5 @@ Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 ```bash
 npm test              # Ejecutar tests en modo watch
 npm run test:ui       # Abrir interfaz visual de Vitest
+npm run test:run      # Ejecutar tests una vez (modo CI)
 ```
