@@ -189,7 +189,7 @@ function LeadList() {
                   {lead.status}
                 </span>
                 <button
-                  onClick={() => handleValidate(lead)}
+                  onClick={(e) => { e.stopPropagation(); handleValidate(lead); }}
                   disabled={validatingLeads[lead.id]}
                   className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white text-xs font-medium rounded transition-colors disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
                 >
