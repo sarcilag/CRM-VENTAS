@@ -10,6 +10,32 @@ export function CRMProvider({ children }) {
   const [selectedProspect, setSelectedProspect] = useState(null)
   const [activeTab, setActiveTab] = useState('leads')
 
+  const addLead = (leadData) => {
+    // Generar nuevo ID basado en el ID más alto existente
+    const maxId = leads.length > 0 ? Math.max(...leads.map(l => l.id)) : 0
+    const newId = maxId + 1
+    
+    // Crear fecha de creación formateada
+    const now = new Date()
+    const day = now.getDate()
+    const month = now.toLocaleString('es-ES', { month: 'short' })
+    const time = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+    const createdAt = `${day} ${month}. ${time}`
+    
+    // Crear el nuevo lead
+    const newLead = {
+      id: newId,
+      ...leadData,
+      createdAt,
+      status: 'pending'
+    }
+    
+    // Agregar al inicio de la lista de leads
+    setLeads(prevLeads => [newLead, ...prevLeads])
+    
+    return newLead
+  }
+
   const convertToProspect = (leadId, score) => {
     // Encontrar el lead
     const lead = leads.find(l => l.id === leadId)
@@ -56,6 +82,7 @@ export function CRMProvider({ children }) {
     setActiveTab,
     
     // Acciones
+    addLead,
     convertToProspect
   }
 
