@@ -2,6 +2,8 @@
 
 Sistema de gestión de leads y conversión a prospectos con validaciones automatizadas.
 
+🔗 **Demo en vivo**: [https://santiago-arcilag.github.io/CRM-VENTAS/#/](https://santiago-arcilag.github.io/CRM-VENTAS/#/)
+
 ## 🚀 Tecnologías
 
 - **React 19** con JavaScript (sin TypeScript)
