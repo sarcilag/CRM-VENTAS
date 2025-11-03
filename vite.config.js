@@ -4,6 +4,8 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Base necesario para servir la app desde https://santiago-arcilag.github.io/CRM-VENTAS/
+  base: '/CRM-VENTAS/',
   plugins: [react()],
   resolve: {
     alias: {
