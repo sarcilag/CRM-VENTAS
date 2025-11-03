@@ -14,19 +14,6 @@
     }
   }
 
-  @keyframes slide-out {
-    from {
-      transform: translateX(0);
-      opacity: 1;
-      max-height: 200px;
-    }
-    to {
-      transform: translateX(-100%);
-      opacity: 0;
-      max-height: 0;
-    }
-  }
-
   @keyframes slide-up {
     from {
       transform: translateY(100%);
@@ -38,30 +25,11 @@
     }
   }
 
-  @keyframes fade-out {
-    from {
-      opacity: 1;
-      transform: scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-  }
-
   .animate-slide-in {
     animation: slide-in 0.3s ease-out;
   }
 
-  .animate-slide-out {
-    animation: slide-out 0.5s ease-in forwards;
-  }
-
   .animate-slide-up {
     animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .animate-fade-out {
-    animation: fade-out 0.3s ease-out forwards;
   }
 }
