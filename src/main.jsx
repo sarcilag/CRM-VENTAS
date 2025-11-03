@@ -9,7 +9,7 @@ import { ThemeProvider } from './context/ThemeContext'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/CRM-VENTAS">
         <Routes>
           <Route path="/" element={<App />} />
           <Route path="*" element={<NotFound />} />
