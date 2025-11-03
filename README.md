@@ -7,8 +7,11 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 ## 🚀 Tecnologías
 
 - **React 19** con JavaScript (sin TypeScript)
-- **Vite** como build tool
+- **Vite 7** como build tool
 - **TailwindCSS 3.4** para estilos (sin frameworks CSS)
+- **lucide-react** para iconografía
+- **framer-motion** para animaciones
+- **react-router-dom** para navegación (HashRouter para GitHub Pages)
 
 ## 📝 Decisiones de Desarrollo
 
@@ -62,6 +65,87 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Sistema de tabs para alternar entre Leads y Prospectos
 - ✅ Panel de detalles a la derecha (placeholder)
 - ✅ Transiciones suaves en todos los elementos interactivos
+
+### Fase 8: Refinamiento UX
+- ✅ Cambiar de expansión inline a panel lateral de detalles
+- ✅ Agregar iconos lucide-react en toda la aplicación
+- ✅ Click-to-select pattern para leads y prospectos
+- ✅ Border de color (azul/verde) para items seleccionados
+- ✅ Mejorar datos mock (agregar teléfono, fechas)
+- ✅ Soporte para múltiples validaciones simultáneas
+- ✅ Fix: limpiar panel de detalles cuando lead se convierte
+- ✅ Auto-switch a tab de prospectos después de conversión (2s delay)
+- ✅ Mejorar tasas de éxito de validación (83% total)
+
+### Fase 9: Dark Mode
+- ✅ Implementar React Context para tema (ThemeContext)
+- ✅ Toggle de tema en Header (Moon/Sun icons)
+- ✅ Persistencia en localStorage
+- ✅ Inline script en index.html para prevenir flash
+- ✅ Clases dark: en todos los componentes
+- ✅ Gradientes y colores optimizados para dark mode
+
+### Fase 10: Rediseño de DetailPanel
+- ✅ Diseñar vista de Lead con campos estilo card
+- ✅ Diseñar vista de Prospecto con score visualization
+- ✅ Agregar barra de progreso para score (0-100%)
+- ✅ Mostrar rangos de score (Básico 60-74, Bueno 75-89, Excelente 90-100)
+- ✅ Sección de estado de validaciones con checkmarks
+- ✅ Avatar con iniciales en ambas vistas
+
+### Fase 11: Componentización
+- ✅ Extraer DetailPanel en componentes separados
+- ✅ Crear ProspectDetails.jsx (vista completa de prospecto)
+- ✅ Crear LeadDetails.jsx (vista completa de lead)
+- ✅ Refactorizar DetailPanel como wrapper simple
+- ✅ Crear componentes comunes reutilizables:
+  - `Avatar.jsx` - Avatar circular con iniciales (2 tamaños, 2 colores)
+  - `InfoField.jsx` - Campo de información con icono (2 tamaños)
+- ✅ Reducir código duplicado en ~100 líneas
+
+### Fase 12: Experiencia de Usuario
+- ✅ Pantalla de carga inicial (LoadingScreen)
+- ✅ Animaciones con framer-motion (logo, título, spinner, progress bar)
+- ✅ Gradiente azul de fondo, duración 3 segundos
+- ✅ Versión 1.0.0 mostrada en loading
+- ✅ Página 404 personalizada (NotFound)
+- ✅ Animaciones de entrada en página 404
+- ✅ Botones de navegación (volver atrás, ir al inicio)
+- ✅ Favicon personalizado (icono Users de lucide)
+
+### Fase 13: Deployment
+- ✅ Configurar GitHub Pages
+- ✅ Workflow de GitHub Actions para build y deploy
+- ✅ Cambiar a HashRouter para compatibilidad con GitHub Pages
+- ✅ Configurar base URL en vite.config.js (`/CRM-VENTAS/`)
+- ✅ Deploy exitoso en https://santiago-arcilag.github.io/CRM-VENTAS/#/
+
+## 🎨 Decisiones de Arquitectura
+
+### Gestión de Estado
+- **useState** para estado local de componentes
+- **React Context** (ThemeContext) para dark mode global
+- **localStorage** para persistencia de preferencias de usuario
+
+### Validaciones
+- **Paralelas**: Registry + Judicial (Promise.all)
+- **Secuencial**: Score solo si las 2 primeras pasan
+- **Tasas de éxito**: 90% registry, 95% judicial, 97.5% score
+
+### Routing
+- **HashRouter** en lugar de BrowserRouter
+- Razón: GitHub Pages no soporta rutas del lado del servidor
+- URLs con hash: `/#/` para home, `/#/cualquier-cosa` para 404
+
+### Componentes Reutilizables
+- Patrón de composición para reducir duplicación
+- Componentes en `components/common/` para elementos compartidos
+- Props con variants (size, color) para flexibilidad
+
+### Dark Mode
+- Class-based (`dark:` prefix en Tailwind)
+- Inline script para evitar flash on load
+- Sistema de preferencias del OS como fallback
 
 ## 🏃 Ejecutar el Proyecto
 
