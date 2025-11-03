@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './index.css'
 import Header from './components/Header'
 import LeadList from './components/LeadList'
@@ -6,15 +6,26 @@ import ProspectList from './components/ProspectList'
 import ToastContainer from './components/ToastContainer'
 import Tabs from './components/Tabs'
 import DetailPanel from './components/DetailPanel'
+import LoadingScreen from './components/LoadingScreen'
 import { leads as initialLeads, prospects as initialProspects } from './data/mockData'
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true)
   const [leads, setLeads] = useState(initialLeads)
   const [prospects, setProspects] = useState(initialProspects)
   const [toasts, setToasts] = useState([])
   const [activeTab, setActiveTab] = useState('leads') // 'leads' o 'prospects'
   const [selectedLead, setSelectedLead] = useState(null)
   const [selectedProspect, setSelectedProspect] = useState(null)
+
+  useEffect(() => {
+    // Simular carga inicial de la aplicación
+    const timer = setTimeout(() => {
+      setIsLoading(false)
+    }, 3000) // 3 segundos de pantalla de carga
+
+    return () => clearTimeout(timer)
+  }, [])
 
   const addToast = (message, type = 'info') => {
     const id = Date.now()
@@ -53,6 +64,11 @@ function App() {
       setActiveTab('prospects')
       setSelectedProspect(newProspect)
     }, 2000)
+  }
+
+  // Mostrar pantalla de carga mientras se inicializa la aplicación
+  if (isLoading) {
+    return <LoadingScreen />
   }
 
   return (
