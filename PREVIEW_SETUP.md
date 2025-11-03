@@ -2,6 +2,20 @@
 
 Esta guía te ayudará a configurar los despliegues automáticos de preview para pull requests.
 
+## ⚡ Inicio Rápido (5 minutos)
+
+**Si quieres empezar YA**, sigue estos pasos para Netlify (la opción más simple):
+
+1. Crea cuenta gratis en [Netlify](https://www.netlify.com)
+2. Crea un nuevo site vacío y copia el **Site ID**
+3. Genera un **Personal Access Token** en [User Settings](https://app.netlify.com/user/applications#personal-access-tokens)
+4. En GitHub, ve a **Settings > Secrets > Actions** y agrega:
+   - `NETLIFY_AUTH_TOKEN` = tu token
+   - `NETLIFY_SITE_ID` = tu site ID
+5. ¡Listo! El archivo `.github/workflows/netlify-preview.yml` ya está configurado
+
+---
+
 ## 📋 Requisitos Previos
 
 - Acceso administrativo al repositorio de GitHub
@@ -149,12 +163,80 @@ El archivo `.github/workflows/cloudflare-preview.yml` ya está configurado.
 
 ## ✅ Probando el Sistema
 
+### Flujo de Trabajo
+
+```
+1. Developer crea/actualiza PR
+   ↓
+2. GitHub Actions detecta el PR
+   ↓
+3. Workflow ejecuta: npm ci → npm run build
+   ↓
+4. Deploy a plataforma elegida (Netlify/Vercel/Cloudflare)
+   ↓
+5. Bot comenta en el PR con URL de preview
+   ↓
+6. Equipo revisa cambios en URL de preview
+   ↓
+7. Nuevos commits → preview se actualiza automáticamente
+```
+
+### Ejemplo de Comentario en PR
+
+Cuando el workflow se ejecute exitosamente, verás un comentario como este:
+
+```markdown
+🚀 Preview Deployment Ready!
+
+Your pull request has been deployed to a preview environment.
+
+Preview URL: https://crm-ventas-pr-42.netlify.app
+
+This preview will be automatically updated when you push new commits to this PR.
+```
+
+### Pasos para Probar
+
 1. Crea un nuevo branch: `git checkout -b test-preview`
 2. Haz un cambio pequeño en el código
 3. Commit y push: `git commit -am "Test preview" && git push origin test-preview`
 4. Crea un Pull Request en GitHub
 5. Espera unos minutos
 6. Verás un comentario con la URL de preview: `🚀 Preview Deployment Ready!`
+
+## 🔧 Gestión de Workflows
+
+### Activar Solo el Workflow que Necesitas
+
+El repositorio incluye tres workflows de preview. **Solo necesitas uno activo**. Para desactivar los que no uses:
+
+**Opción A: Renombrar el archivo** (Recomendado)
+```bash
+# Si usas Netlify, desactiva Vercel y Cloudflare
+mv .github/workflows/preview.yml .github/workflows/preview.yml.disabled
+mv .github/workflows/cloudflare-preview.yml .github/workflows/cloudflare-preview.yml.disabled
+```
+
+**Opción B: Eliminar los workflows no usados**
+```bash
+# Elimina los workflows que no necesites
+rm .github/workflows/preview.yml
+rm .github/workflows/cloudflare-preview.yml
+```
+
+**Opción C: Desactivar vía GitHub**
+- Ve a Actions > Workflows
+- Selecciona el workflow
+- Clic en "..." > "Disable workflow"
+
+### Reactivar un Workflow
+
+Si renombraste a `.disabled`, solo quita esa extensión:
+```bash
+mv .github/workflows/netlify-preview.yml.disabled .github/workflows/netlify-preview.yml
+```
+
+---
 
 ## 🐛 Troubleshooting
 
@@ -172,6 +254,58 @@ El archivo `.github/workflows/cloudflare-preview.yml` ya está configurado.
 
 - Ejecuta `npm run build` localmente para verificar que no hay errores
 - Revisa los logs en la pestaña Actions de GitHub
+
+## ❓ Preguntas Frecuentes (FAQ)
+
+### ¿Cuál plataforma debo elegir?
+
+- **Netlify**: Mejor para principiantes, configuración más simple
+- **Vercel**: Excelente si ya usas Vercel para otros proyectos
+- **Cloudflare Pages**: Mejor rendimiento global, ideal para audiencias internacionales
+
+### ¿Puedo tener múltiples workflows activos?
+
+Sí, pero no es recomendado. Esto creará múltiples previews del mismo PR en diferentes plataformas, lo cual es innecesario. Elige uno y desactiva los demás.
+
+### ¿Los previews consumen mi plan gratuito?
+
+Todas las plataformas mencionadas tienen planes gratuitos generosos que incluyen:
+- **Netlify**: 100 GB bandwidth/mes, builds ilimitados
+- **Vercel**: 100 GB bandwidth/mes, 6000 minutos de build/mes
+- **Cloudflare Pages**: Ancho de banda ilimitado, 500 builds/mes
+
+Un proyecto como este está muy por debajo de estos límites.
+
+### ¿Los previews son públicos?
+
+Sí, cualquiera con el URL puede acceder al preview. Si necesitas previews privados, investiga las opciones de password protection de cada plataforma.
+
+### ¿Qué pasa cuando se cierra el PR?
+
+El preview deployment generalmente se mantiene activo por un tiempo (30-90 días dependiendo de la plataforma), pero no recibirá más actualizaciones.
+
+### ¿Puedo usar mi propio dominio para previews?
+
+Sí, todas las plataformas permiten configurar dominios personalizados, pero esto requiere configuración adicional en la plataforma respectiva.
+
+### ¿El workflow falla en el primer PR?
+
+Es normal si no has configurado los secrets aún. Una vez configurados, crea un nuevo commit en el PR y el workflow se ejecutará automáticamente.
+
+## ✔️ Checklist de Verificación
+
+Antes de crear tu primer PR de prueba, verifica:
+
+- [ ] Has creado cuenta en la plataforma elegida (Netlify/Vercel/Cloudflare)
+- [ ] Has obtenido las credenciales necesarias (tokens, IDs)
+- [ ] Has agregado los secrets en GitHub (Settings > Secrets > Actions)
+- [ ] El archivo de workflow correspondiente existe en `.github/workflows/`
+- [ ] Has desactivado o eliminado los workflows que no usarás
+- [ ] El proyecto construye sin errores: `npm run build`
+
+Una vez verificado todo, crea un PR de prueba y espera el comentario con el preview URL.
+
+---
 
 ## 📝 Notas
 
