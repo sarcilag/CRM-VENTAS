@@ -1,13 +1,21 @@
-import { Mail, Phone, Clock } from 'lucide-react'
+import { Mail, Phone, Clock, Users } from 'lucide-react'
+import SearchBar from './SearchBar'
+import useSearch from '../hooks/useSearch'
 
 function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
+  const { searchQuery, setSearchQuery, filteredItems: filteredProspects } = useSearch(prospects)
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden transition-colors">
       <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">
           Lista de Prospectos
         </h2>
+        <SearchBar 
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Buscar por nombre, email o ID..."
+        />
       </div>
       
       {prospects.length === 0 ? (
@@ -20,9 +28,19 @@ function ProspectList({ prospects, selectedProspect, onSelectProspect }) {
             Valida leads para convertirlos en prospectos
           </p>
         </div>
+      ) : filteredProspects.length === 0 ? (
+        <div className="text-center py-12 px-4">
+          <Users className="w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600" />
+          <p className="text-gray-500 dark:text-gray-400">
+            No se encontraron resultados
+          </p>
+          <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
+            Intenta con otro término de búsqueda
+          </p>
+        </div>
       ) : (
         <div className="divide-y divide-gray-200 dark:divide-gray-700">
-          {prospects.map(prospect => (
+          {filteredProspects.map(prospect => (
             <div 
               key={prospect.id} 
               onClick={() => onSelectProspect(prospect)}

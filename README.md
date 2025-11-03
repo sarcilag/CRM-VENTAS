@@ -119,6 +119,20 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Cambiar a HashRouter para compatibilidad con GitHub Pages
 - ✅ Configurar base URL en vite.config.js (`/CRM-VENTAS/`)
 - ✅ Deploy exitoso en https://santiago-arcilag.github.io/CRM-VENTAS/#/
+- ✅ Pipeline de linting con GitHub Actions
+- ✅ Meta tags Open Graph y Twitter Card para compartir
+
+### Fase 14: Búsqueda y Filtrado
+- ✅ Componente SearchBar reutilizable
+- ✅ Custom hook `useSearch` para lógica de filtrado
+- ✅ Búsqueda en tiempo real (sin delay)
+- ✅ Filtrado por nombre completo, email o ID
+- ✅ Case-insensitive search
+- ✅ Mensajes contextuales (sin resultados vs lista vacía)
+- ✅ Botón de limpiar búsqueda (icono X)
+- ✅ Icono de búsqueda (lupa)
+- ✅ Integrado en LeadList y ProspectList
+- ✅ Optimización con useMemo
 
 ## 🎨 Decisiones de Arquitectura
 
@@ -137,10 +151,17 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - Razón: GitHub Pages no soporta rutas del lado del servidor
 - URLs con hash: `/#/` para home, `/#/cualquier-cosa` para 404
 
+### Búsqueda
+- **Custom Hook**: useSearch encapsula lógica de filtrado
+- **useMemo**: Optimiza rendimiento evitando recálculos innecesarios
+- **Campos de búsqueda**: firstName, lastName, email, nationalId
+- **Algoritmo**: Búsqueda por inclusión de substring, case-insensitive
+
 ### Componentes Reutilizables
 - Patrón de composición para reducir duplicación
 - Componentes en `components/common/` para elementos compartidos
 - Props con variants (size, color) para flexibilidad
+- Custom hooks en `hooks/` para lógica compartida
 
 ### Dark Mode
 - Class-based (`dark:` prefix en Tailwind)

@@ -1,15 +1,18 @@
 import { useState } from 'react'
-import { Mail, Phone, Clock } from 'lucide-react'
+import { Mail, Phone, Clock, User } from 'lucide-react'
 import { 
   validateNationalRegistry, 
   validateJudicialRecords, 
   validateProspectScore 
 } from '../services/validationService'
 import ValidationStatus from './ValidationStatus'
+import SearchBar from './SearchBar'
+import useSearch from '../hooks/useSearch'
 
 function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelectLead }) {
-  const [validatingLeads, setValidatingLeads] = useState({}) // Cambiado a objeto para múltiples validaciones
+  const [validatingLeads, setValidatingLeads] = useState({})
   const [validationStatuses, setValidationStatuses] = useState({})
+  const { searchQuery, setSearchQuery, filteredItems: filteredLeads } = useSearch(leads)
 
   const handleValidate = async (lead) => {
     // Marcar este lead como validando
@@ -98,13 +101,31 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden transition-colors">
       <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">
           Lista de Leads
         </h2>
+        <SearchBar 
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Buscar por nombre, email o ID..."
+        />
       </div>
       
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        {leads.map(lead => (
+      {filteredLeads.length === 0 ? (
+        <div className="text-center py-12 px-4">
+          <User className="w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600" />
+          <p className="text-gray-500 dark:text-gray-400">
+            {searchQuery ? 'No se encontraron resultados' : 'No hay leads disponibles'}
+          </p>
+          {searchQuery && (
+            <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
+              Intenta con otro término de búsqueda
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="divide-y divide-gray-200 dark:divide-gray-700">
+          {filteredLeads.map(lead => (
           <div 
             key={lead.id} 
             onClick={() => onSelectLead(lead)}
@@ -157,7 +178,8 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
             </div>
           </div>
         ))}
-      </div>
+        </div>
+      )}
     </div>
   )
 }
