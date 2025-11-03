@@ -1,18 +1,15 @@
 import './index.css'
-import Header from './components/Header'
-import LeadList from './components/LeadList'
-import ProspectList from './components/ProspectList'
-import ToastContainer from './components/ToastContainer'
-import Tabs from './components/Tabs'
-import DetailPanel from './components/DetailPanel'
-import LoadingScreen from './components/LoadingScreen'
-import { CRMProvider, useCRM } from './context/CRMContext'
+import Header from './components/layout/Header'
+import ToastContainer from './components/toast/ToastContainer'
+import Tabs from './components/tabs/Tabs'
+import TabContent from './components/tabs/TabContent'
+import LoadingScreen from './components/layout/LoadingScreen'
+import { CRMProvider } from './context/CRMContext'
 import { ToastProvider, useToastContext } from './context/ToastContext'
 import useLoadingScreen from './hooks/useLoadingScreen'
 
 function AppContent() {
   const isLoading = useLoadingScreen(3000)
-  const { activeTab } = useCRM()
   const { toasts, removeToast } = useToastContext()
 
   if (isLoading) {
@@ -25,20 +22,7 @@ function AppContent() {
       
       <main className="max-w-7xl mx-auto p-6">
         <Tabs />
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {activeTab === 'leads' ? (
-            <>
-              <LeadList />
-              <DetailPanel />
-            </>
-          ) : (
-            <>
-              <ProspectList />
-              <DetailPanel />
-            </>
-          )}
-        </div>
+        <TabContent />
       </main>
 
       <ToastContainer toasts={toasts} removeToast={removeToast} />

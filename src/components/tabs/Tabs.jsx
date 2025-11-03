@@ -1,5 +1,5 @@
 import { Users, UserCheck } from 'lucide-react'
-import { useCRM } from '../context/CRMContext'
+import { useCRM } from '../../context/CRMContext'
 
 function Tabs() {
   const { activeTab, setActiveTab, leads, prospects } = useCRM()

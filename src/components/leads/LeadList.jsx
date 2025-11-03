@@ -4,13 +4,13 @@ import {
   validateNationalRegistry, 
   validateJudicialRecords, 
   validateProspectScore 
-} from '../services/validationService'
-import ValidationStatus from './ValidationStatus'
-import SearchBar from './SearchBar'
-import useSearch from '../hooks/useSearch'
-import useCopyToClipboard from '../hooks/useCopyToClipboard'
-import { useCRM } from '../context/CRMContext'
-import { useToastContext } from '../context/ToastContext'
+} from '../../services/validationService'
+import ValidationStatus from '../shared/ValidationStatus'
+import SearchBar from '../shared/SearchBar'
+import useSearch from '../../hooks/useSearch'
+import useCopyToClipboard from '../../hooks/useCopyToClipboard'
+import { useCRM } from '../../context/CRMContext'
+import { useToastContext } from '../../context/ToastContext'
 
 function LeadList() {
   const { leads, selectedLead, setSelectedLead, convertToProspect } = useCRM()

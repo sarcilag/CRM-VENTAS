@@ -1,6 +1,6 @@
 import { Mail, Phone, Calendar, User } from 'lucide-react'
-import Avatar from './common/Avatar'
-import InfoField from './common/InfoField'
+import Avatar from '../common/Avatar'
+import InfoField from '../common/InfoField'
 
 function LeadDetails({ lead, onValidate }) {
   return (

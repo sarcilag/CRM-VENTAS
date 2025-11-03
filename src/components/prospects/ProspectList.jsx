@@ -1,9 +1,9 @@
 import { Mail, Phone, Clock, Users, Copy } from 'lucide-react'
-import SearchBar from './SearchBar'
-import useSearch from '../hooks/useSearch'
-import useCopyToClipboard from '../hooks/useCopyToClipboard'
-import { useCRM } from '../context/CRMContext'
-import { useToastContext } from '../context/ToastContext'
+import SearchBar from '../shared/SearchBar'
+import useSearch from '../../hooks/useSearch'
+import useCopyToClipboard from '../../hooks/useCopyToClipboard'
+import { useCRM } from '../../context/CRMContext'
+import { useToastContext } from '../../context/ToastContext'
 
 function ProspectList() {
   const { prospects, selectedProspect, setSelectedProspect } = useCRM()

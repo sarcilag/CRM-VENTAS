@@ -1,7 +1,7 @@
 import { User } from 'lucide-react'
-import LeadDetails from './LeadDetails'
-import ProspectDetails from './ProspectDetails'
-import { useCRM } from '../context/CRMContext'
+import LeadDetails from '../leads/LeadDetails'
+import ProspectDetails from '../prospects/ProspectDetails'
+import { useCRM } from '../../context/CRMContext'
 
 function DetailPanel() {
   const { activeTab, selectedLead, selectedProspect } = useCRM()

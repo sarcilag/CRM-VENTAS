@@ -1,6 +1,6 @@
 import { Mail, Phone, Calendar, CheckCircle2, TrendingUp } from 'lucide-react'
-import Avatar from './common/Avatar'
-import InfoField from './common/InfoField'
+import Avatar from '../common/Avatar'
+import InfoField from '../common/InfoField'
 
 function ProspectDetails({ prospect }) {
   const scorePercentage = prospect.score || 0
