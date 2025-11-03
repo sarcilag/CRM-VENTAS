@@ -184,6 +184,15 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Actualizar todos los imports en 10+ archivos
 - ✅ Arquitectura escalable y mantenible por dominios
 
+### Fase 20: Configuración de Testing
+- ✅ Instalar dependencias de testing (Vitest, Testing Library, jsdom)
+- ✅ Configurar Vitest en vite.config.js
+- ✅ Crear setup file en `src/test/setup.js`
+- ✅ Configurar scripts de testing en package.json
+- ✅ Crear test de Avatar para validar configuración
+- ✅ Verificar que todos los tests pasen correctamente
+- ✅ 5 tests básicos implementados (render, sizes, colors)
+
 ## 🎨 Decisiones de Arquitectura
 
 ### Gestión de Estado
@@ -241,6 +250,15 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - Inline script para evitar flash on load
 - Sistema de preferencias del OS como fallback
 
+### Testing
+- **Vitest 4.0** - Framework de testing moderno y rápido
+- **Testing Library** - Para testing de componentes React
+- **jsdom** - Entorno DOM simulado para tests
+- **jest-dom** - Matchers personalizados para assertions
+- **user-event** - Simulación de interacciones de usuario
+- **Configuración**: Integrada en `vite.config.js`
+- **Coverage**: Disponible con `vitest --coverage`
+
 ## 🏃 Ejecutar el Proyecto
 
 ```bash
@@ -249,3 +267,10 @@ npm run dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+
+## 🧪 Testing
+
+```bash
+npm test              # Ejecutar tests en modo watch
+npm run test:ui       # Abrir interfaz visual de Vitest
+```
