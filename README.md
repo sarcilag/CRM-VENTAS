@@ -249,3 +249,91 @@ npm run dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+
+## 🔍 Preview de Pull Requests
+
+Este proyecto incluye despliegues automáticos de preview para pull requests, permitiendo revisar y probar los cambios antes de hacer merge.
+
+### Opciones Disponibles
+
+#### Opción 1: Netlify (Recomendado)
+
+**Ventajas:**
+- Configuración simple
+- Preview automático en cada PR
+- Comentario automático con URL de preview
+- Sin costos para proyectos pequeños
+
+**Configuración:**
+
+1. Crear cuenta en [Netlify](https://www.netlify.com)
+2. Crear un nuevo site (puede estar vacío inicialmente)
+3. Obtener las credenciales:
+   - **NETLIFY_AUTH_TOKEN**: Personal Access Token desde [User Settings > Applications](https://app.netlify.com/user/applications#personal-access-tokens)
+   - **NETLIFY_SITE_ID**: API ID del site desde Site Settings > General > Site details
+4. Agregar los secrets en GitHub:
+   - Ve a Settings > Secrets and variables > Actions
+   - Agrega `NETLIFY_AUTH_TOKEN` y `NETLIFY_SITE_ID`
+
+**Workflow:** `.github/workflows/netlify-preview.yml`
+
+#### Opción 2: Vercel
+
+**Ventajas:**
+- Excelente integración con Vite
+- Preview URLs permanentes
+- Optimizaciones automáticas
+
+**Configuración:**
+
+1. Crear cuenta en [Vercel](https://vercel.com)
+2. Instalar Vercel CLI: `npm i -g vercel`
+3. Ejecutar `vercel` en el proyecto y seguir instrucciones
+4. Obtener el token: `vercel tokens create`
+5. Agregar `VERCEL_TOKEN` en GitHub Secrets
+
+**Workflow:** `.github/workflows/preview.yml`
+
+#### Opción 3: Cloudflare Pages
+
+**Ventajas:**
+- Red global ultrarrápida
+- Despliegues instantáneos
+- Excelente para escala
+
+**Configuración:**
+
+1. Crear cuenta en [Cloudflare](https://www.cloudflare.com)
+2. Obtener Account ID y API Token
+3. Agregar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en GitHub Secrets
+
+**Workflow:** `.github/workflows/cloudflare-preview.yml`
+
+📖 **Guía detallada de configuración:** Ver [PREVIEW_SETUP.md](./PREVIEW_SETUP.md)
+
+### Uso
+
+Una vez configurado, cada vez que se cree o actualice un pull request:
+
+1. ✅ El workflow se ejecuta automáticamente
+2. 🔨 Construye el proyecto con `npm run build`
+3. 🚀 Despliega a un ambiente de preview único
+4. 💬 Comenta en el PR con la URL de preview
+
+### URL de Preview
+
+La URL de preview será diferente para cada PR y se actualizará automáticamente con cada nuevo commit. Ejemplo:
+
+```
+Preview URL: https://crm-ventas-pr-123.netlify.app
+```
+
+### Variables de Entorno
+
+El proyecto usa `VITE_BASE` para configurar la base URL:
+- **GitHub Pages**: `/CRM-VENTAS/` (producción)
+- **Preview Deployments**: `/` (Netlify/Vercel/Cloudflare)
+
+Esto se configura automáticamente en cada workflow.
+
+**Nota:** Solo necesitas configurar UNA de las tres opciones. Elige la que prefieras según tus necesidades.
