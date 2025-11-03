@@ -143,6 +143,15 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ stopPropagation para evitar selección del item
 - ✅ Simplificación de código siguiendo principio DRY
 
+### Fase 16: Refactorización de App.jsx
+- ✅ Custom hook `useToast` para gestión de notificaciones
+- ✅ Custom hook `useLoadingScreen` para pantalla de carga
+- ✅ Custom hook `useLeadConversion` para lógica de conversión
+- ✅ Reducción de ~45 líneas en App.jsx
+- ✅ Separación de responsabilidades (SRP)
+- ✅ Hooks reutilizables y testeables
+- ✅ Código más limpio y mantenible
+
 ## 🎨 Decisiones de Arquitectura
 
 ### Gestión de Estado
@@ -171,6 +180,14 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - **Clipboard API**: navigator.clipboard.writeText para copiar texto
 - **Toast Integration**: Notificaciones de éxito/error automáticas
 - **DRY Principle**: Lógica centralizada en hook, componentes simplificados
+
+### Custom Hooks Arquitectura
+- **useToast**: Gestión centralizada de sistema de notificaciones
+- **useLoadingScreen**: Manejo de pantalla de carga con timer configurable
+- **useLeadConversion**: Lógica completa de conversión lead → prospecto
+- **useCopyToClipboard**: Operaciones de clipboard con feedback
+- **useSearch**: Filtrado y búsqueda en tiempo real
+- **Beneficios**: Código reutilizable, testeable, y siguiendo Single Responsibility Principle
 
 ### Componentes Reutilizables
 - Patrón de composición para reducir duplicación
