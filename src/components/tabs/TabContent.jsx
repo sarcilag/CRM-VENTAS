@@ -7,19 +7,21 @@ function TabContent() {
   const { activeTab } = useCRM()
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {activeTab === 'leads' ? (
-        <>
-          <LeadList />
-          <DetailPanel />
-        </>
-      ) : (
-        <>
-          <ProspectList />
-          <DetailPanel />
-        </>
-      )}
-    </div>
+    <>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {activeTab === 'leads' ? (
+          <>
+            <LeadList />
+            <DetailPanel />
+          </>
+        ) : (
+          <>
+            <ProspectList />
+            <DetailPanel />
+          </>
+        )}
+      </div>
+    </>
   )
 }
 
