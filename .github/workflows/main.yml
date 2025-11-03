@@ -38,12 +38,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
       
-      - name: Upload node_modules
-        uses: actions/upload-artifact@v4
+      - name: Cache node_modules
+        uses: actions/cache/save@v4
         with:
-          name: node-modules
           path: node_modules
-          retention-days: 1
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       
       - name: Run ESLint
         run: npm run lint
@@ -64,12 +63,16 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: lts/*
+          cache: 'npm'
       
-      - name: Download node_modules
-        uses: actions/download-artifact@v4
+      - name: Restore node_modules cache
+        uses: actions/cache/restore@v4
         with:
-          name: node-modules
           path: node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
+      
+      - name: Install dependencies (if cache miss)
+        run: npm ci --prefer-offline
       
       - name: Build
         run: npm run build
