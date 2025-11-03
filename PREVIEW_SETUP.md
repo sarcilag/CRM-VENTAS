@@ -155,7 +155,18 @@ El archivo `.github/workflows/preview.yml` ya está configurado.
 2. Crea un nuevo proyecto llamado `crm-ventas`
 3. Puedes conectarlo con GitHub o dejarlo vacío (el workflow lo manejará)
 
-### Paso 5: Verificar el Workflow
+### Paso 5: (Opcional) Configurar Nombre del Proyecto
+
+Si quieres usar un nombre diferente a `crm-ventas`:
+
+1. Ve a Settings > Variables > Variables
+2. Agrega una nueva variable:
+   - Name: `CLOUDFLARE_PROJECT_NAME`
+   - Value: `tu-nombre-de-proyecto`
+
+El workflow usará `crm-ventas` por defecto si no configuras esta variable.
+
+### Paso 6: Verificar el Workflow
 
 El archivo `.github/workflows/cloudflare-preview.yml` ya está configurado.
 

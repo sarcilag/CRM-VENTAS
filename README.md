@@ -267,10 +267,10 @@ Este proyecto incluye despliegues automáticos de preview para pull requests, pe
 **Configuración:**
 
 1. Crear cuenta en [Netlify](https://www.netlify.com)
-2. Crear un nuevo site (puede estar vacío inicialmente)
+2. Crear un nuevo sitio (puede estar vacío inicialmente)
 3. Obtener las credenciales:
    - **NETLIFY_AUTH_TOKEN**: Personal Access Token desde [User Settings > Applications](https://app.netlify.com/user/applications#personal-access-tokens)
-   - **NETLIFY_SITE_ID**: API ID del site desde Site Settings > General > Site details
+   - **NETLIFY_SITE_ID**: API ID del sitio desde Site Settings > General > Site details
 4. Agregar los secrets en GitHub:
    - Ve a Settings > Secrets and variables > Actions
    - Agrega `NETLIFY_AUTH_TOKEN` y `NETLIFY_SITE_ID`

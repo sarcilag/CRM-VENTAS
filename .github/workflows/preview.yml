@@ -25,6 +25,9 @@ jobs:
 
       - name: Build Project Artifacts
         run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          # Build with root base for Vercel (not /CRM-VENTAS/)
+          VITE_BASE: '/'
 
       - name: Deploy Project Artifacts to Vercel
         id: deploy
