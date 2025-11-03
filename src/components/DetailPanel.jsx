@@ -1,8 +1,14 @@
 import { User } from 'lucide-react'
 import LeadDetails from './LeadDetails'
 import ProspectDetails from './ProspectDetails'
+import { useCRM } from '../context/CRMContext'
 
-function DetailPanel({ type = 'lead', selectedItem, onValidate }) {
+function DetailPanel() {
+  const { activeTab, selectedLead, selectedProspect } = useCRM()
+  
+  const selectedItem = activeTab === 'leads' ? selectedLead : selectedProspect
+  const type = activeTab === 'leads' ? 'lead' : 'prospect'
+
   const config = {
     lead: {
       title: 'Seleccione un lead',
@@ -34,7 +40,7 @@ function DetailPanel({ type = 'lead', selectedItem, onValidate }) {
     return <ProspectDetails prospect={selectedItem} />
   }
 
-  return <LeadDetails lead={selectedItem} onValidate={onValidate} />
+  return <LeadDetails lead={selectedItem} />
 }
 
 export default DetailPanel

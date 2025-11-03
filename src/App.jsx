@@ -7,25 +7,14 @@ import Tabs from './components/Tabs'
 import DetailPanel from './components/DetailPanel'
 import LoadingScreen from './components/LoadingScreen'
 import { CRMProvider, useCRM } from './context/CRMContext'
-import useToast from './hooks/useToast'
+import { ToastProvider, useToastContext } from './context/ToastContext'
 import useLoadingScreen from './hooks/useLoadingScreen'
 
 function AppContent() {
   const isLoading = useLoadingScreen(3000)
-  const {
-    leads,
-    prospects,
-    selectedLead,
-    selectedProspect,
-    activeTab,
-    setSelectedLead,
-    setSelectedProspect,
-    setActiveTab,
-    convertToProspect
-  } = useCRM()
-  const { toasts, addToast, removeToast } = useToast()
+  const { activeTab } = useCRM()
+  const { toasts, removeToast } = useToastContext()
 
-  // Mostrar pantalla de carga mientras se inicializa la aplicación
   if (isLoading) {
     return <LoadingScreen />
   }
@@ -35,45 +24,18 @@ function AppContent() {
       <Header />
       
       <main className="max-w-7xl mx-auto p-6">
-        <Tabs 
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          leadsCount={leads.length}
-          prospectsCount={prospects.length}
-        />
+        <Tabs />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {activeTab === 'leads' ? (
             <>
-              <LeadList 
-                leads={leads} 
-                onConvertToProspect={(leadId, score) => {
-                  const prospect = convertToProspect(leadId, score)
-                  if (prospect) {
-                    addToast(`¡${prospect.firstName} ${prospect.lastName} convertido a prospecto!`, 'success')
-                  }
-                }}
-                addToast={addToast}
-                selectedLead={selectedLead}
-                onSelectLead={setSelectedLead}
-              />
-              <DetailPanel 
-                type="lead" 
-                selectedItem={selectedLead}
-              />
+              <LeadList />
+              <DetailPanel />
             </>
           ) : (
             <>
-              <ProspectList 
-                prospects={prospects}
-                selectedProspect={selectedProspect}
-                onSelectProspect={setSelectedProspect}
-                addToast={addToast}
-              />
-              <DetailPanel 
-                type="prospect" 
-                selectedItem={selectedProspect}
-              />
+              <ProspectList />
+              <DetailPanel />
             </>
           )}
         </div>
@@ -86,9 +48,11 @@ function AppContent() {
 
 function App() {
   return (
-    <CRMProvider>
-      <AppContent />
-    </CRMProvider>
+    <ToastProvider>
+      <CRMProvider>
+        <AppContent />
+      </CRMProvider>
+    </ToastProvider>
   )
 }
 

@@ -9,8 +9,12 @@ import ValidationStatus from './ValidationStatus'
 import SearchBar from './SearchBar'
 import useSearch from '../hooks/useSearch'
 import useCopyToClipboard from '../hooks/useCopyToClipboard'
+import { useCRM } from '../context/CRMContext'
+import { useToastContext } from '../context/ToastContext'
 
-function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelectLead }) {
+function LeadList() {
+  const { leads, selectedLead, setSelectedLead, convertToProspect } = useCRM()
+  const { addToast } = useToastContext()
   const [validatingLeads, setValidatingLeads] = useState({})
   const [validationStatuses, setValidationStatuses] = useState({})
   const { searchQuery, setSearchQuery, filteredItems: filteredLeads } = useSearch(leads)
@@ -76,7 +80,10 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
           console.log('¡Todas las validaciones pasaron! Convirtiendo a prospecto...')
           addToast('¡Todas las validaciones aprobadas!', 'success')
           setTimeout(() => {
-            onConvertToProspect(lead.id, scoreResult.score)
+            const prospect = convertToProspect(lead.id, scoreResult.score)
+            if (prospect) {
+              addToast(`¡${prospect.firstName} ${prospect.lastName} convertido a prospecto!`, 'success')
+            }
           }, 1000) // Pequeño delay para que el usuario vea el éxito
         } else {
           console.log('Score no aprobado:', scoreResult)
@@ -135,7 +142,7 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
           {filteredLeads.map(lead => (
           <div 
             key={lead.id} 
-            onClick={() => onSelectLead(lead)}
+            onClick={() => setSelectedLead(lead)}
             className={`p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
               selectedLead?.id === lead.id ? 'bg-blue-50 dark:bg-blue-900/20 !border-l-4 !border-l-blue-600' : ''
             }`}

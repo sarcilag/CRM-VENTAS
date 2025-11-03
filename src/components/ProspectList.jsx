@@ -2,8 +2,12 @@ import { Mail, Phone, Clock, Users, Copy } from 'lucide-react'
 import SearchBar from './SearchBar'
 import useSearch from '../hooks/useSearch'
 import useCopyToClipboard from '../hooks/useCopyToClipboard'
+import { useCRM } from '../context/CRMContext'
+import { useToastContext } from '../context/ToastContext'
 
-function ProspectList({ prospects, selectedProspect, onSelectProspect, addToast }) {
+function ProspectList() {
+  const { prospects, selectedProspect, setSelectedProspect } = useCRM()
+  const { addToast } = useToastContext()
   const { searchQuery, setSearchQuery, filteredItems: filteredProspects } = useSearch(prospects)
   const { copyToClipboard } = useCopyToClipboard(addToast)
 
@@ -50,7 +54,7 @@ function ProspectList({ prospects, selectedProspect, onSelectProspect, addToast 
           {filteredProspects.map(prospect => (
             <div 
               key={prospect.id} 
-              onClick={() => onSelectProspect(prospect)}
+              onClick={() => setSelectedProspect(prospect)}
               className={`p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
                 selectedProspect?.id === prospect.id ? 'bg-green-50 dark:bg-green-900/20 !border-l-4 !border-l-green-600' : ''
               }`}
