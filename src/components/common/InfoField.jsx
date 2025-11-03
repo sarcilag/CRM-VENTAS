@@ -1,4 +1,4 @@
-function InfoField({ icon: Icon, label, value, size = 'md' }) {
+function InfoField({ icon: IconComponent, label, value, size = 'md' }) {
   const sizes = {
     sm: {
       container: 'p-3',
@@ -19,7 +19,7 @@ function InfoField({ icon: Icon, label, value, size = 'md' }) {
   return (
     <div className={`bg-gray-50 dark:bg-gray-700/50 rounded-lg ${sizeClasses.container}`}>
       <div className="flex items-start gap-3">
-        <Icon className={`${sizeClasses.icon} text-gray-400 dark:text-gray-500 mt-0.5`} />
+        <IconComponent className={`${sizeClasses.icon} text-gray-400 dark:text-gray-500 mt-0.5`} />
         <div className="flex-1 min-w-0">
           <label className={`${sizeClasses.label} font-medium text-gray-500 dark:text-gray-400 block`}>
             {label}

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Mail, Phone, Clock } from 'lucide-react'
 
 function ProspectList({ prospects, selectedProspect, onSelectProspect }) {

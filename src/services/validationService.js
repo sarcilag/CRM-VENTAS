@@ -6,7 +6,7 @@ const simulateExternalCall = (delay = 1000) => {
 }
 
 // Simula validación de registro nacional
-export const validateNationalRegistry = async (lead) => {
+export const validateNationalRegistry = async () => {
   await simulateExternalCall(1500)
   
   // Simulación: 90% de probabilidad de éxito
@@ -21,7 +21,7 @@ export const validateNationalRegistry = async (lead) => {
 }
 
 // Simula validación de antecedentes judiciales
-export const validateJudicialRecords = async (lead) => {
+export const validateJudicialRecords = async () => {
   await simulateExternalCall(1200)
   
   // Simulación: 95% sin antecedentes
@@ -36,7 +36,7 @@ export const validateJudicialRecords = async (lead) => {
 }
 
 // Simula sistema interno de calificación (requiere resultados previos)
-export const validateProspectScore = async (lead, previousResults) => {
+export const validateProspectScore = async () => {
   await simulateExternalCall(1000)
   
   // Genera score con distribución más favorable (60-100)
