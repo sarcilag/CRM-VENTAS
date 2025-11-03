@@ -4,7 +4,9 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Base URL: Use /CRM-VENTAS/ for GitHub Pages, / for preview deployments (Vercel/Netlify)
+  // Base URL: Dynamic based on environment
+  // - GitHub Pages (production): /CRM-VENTAS/
+  // - PR Preview: /CRM-VENTAS/pr-{number}/
   base: process.env.VITE_BASE || '/CRM-VENTAS/',
   plugins: [react()],
   resolve: {

@@ -252,81 +252,48 @@ Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
 ## 🔍 Preview de Pull Requests
 
-Este proyecto incluye despliegues automáticos de preview para pull requests, permitiendo revisar y probar los cambios antes de hacer merge.
+Este proyecto incluye despliegues automáticos de preview para pull requests usando **GitHub Actions y GitHub Pages**, permitiendo revisar y probar los cambios antes de hacer merge.
 
-### Opciones Disponibles
+### Funcionamiento
 
-#### Opción 1: Netlify (Recomendado)
+Cada pull request se despliega automáticamente a un subdirectorio único en GitHub Pages:
 
-**Ventajas:**
-- Configuración simple
-- Preview automático en cada PR
-- Comentario automático con URL de preview
-- Sin costos para proyectos pequeños
+- **Producción**: `https://santiago-arcilag.github.io/CRM-VENTAS/`
+- **PR Preview**: `https://santiago-arcilag.github.io/CRM-VENTAS/pr-{número}/`
 
-**Configuración:**
+### Características
 
-1. Crear cuenta en [Netlify](https://www.netlify.com)
-2. Crear un nuevo sitio (puede estar vacío inicialmente)
-3. Obtener las credenciales:
-   - **NETLIFY_AUTH_TOKEN**: Personal Access Token desde [User Settings > Applications](https://app.netlify.com/user/applications#personal-access-tokens)
-   - **NETLIFY_SITE_ID**: API ID del sitio desde Site Settings > General > Site details
-4. Agregar los secrets en GitHub:
-   - Ve a Settings > Secrets and variables > Actions
-   - Agrega `NETLIFY_AUTH_TOKEN` y `NETLIFY_SITE_ID`
-
-**Workflow:** `.github/workflows/netlify-preview.yml`
-
-#### Opción 2: Vercel
-
-**Ventajas:**
-- Excelente integración con Vite
-- Preview URLs permanentes
-- Optimizaciones automáticas
-
-**Configuración:**
-
-1. Crear cuenta en [Vercel](https://vercel.com)
-2. Instalar Vercel CLI: `npm i -g vercel`
-3. Ejecutar `vercel` en el proyecto y seguir instrucciones
-4. Obtener el token: `vercel tokens create`
-5. Agregar `VERCEL_TOKEN` en GitHub Secrets
-
-**Workflow:** `.github/workflows/preview.yml`
-
-#### Opción 3: Cloudflare Pages
-
-**Ventajas:**
-- Red global ultrarrápida
-- Despliegues instantáneos
-- Excelente para escala
-
-**Configuración:**
-
-1. Crear cuenta en [Cloudflare](https://www.cloudflare.com)
-2. Obtener Account ID y API Token
-3. Agregar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en GitHub Secrets
-
-**Workflow:** `.github/workflows/cloudflare-preview.yml`
-
-📖 **Guía detallada de configuración:** Ver [PREVIEW_SETUP.md](./PREVIEW_SETUP.md)
+✅ **Sin configuración necesaria**: Funciona automáticamente con GitHub Actions
+✅ **Sin costos adicionales**: Todo se despliega en GitHub Pages
+✅ **Comentarios automáticos**: El bot comenta en cada PR con la URL de preview
+✅ **Actualización automática**: Cada push actualiza el preview
+✅ **Limpieza automática**: Los previews se eliminan al cerrar el PR
 
 ### Uso
 
-Una vez configurado, cada vez que se cree o actualice un pull request:
-
-1. ✅ El workflow se ejecuta automáticamente
-2. 🔨 Construye el proyecto con `npm run build`
-3. 🚀 Despliega a un ambiente de preview único
-4. 💬 Comenta en el PR con la URL de preview
+1. **Crea un Pull Request** normalmente
+2. **Espera ~2-3 minutos** mientras GitHub Actions construye el preview
+3. **Visita la URL** que el bot comenta en el PR
+4. **Haz cambios** → el preview se actualiza automáticamente
+5. **Cierra el PR** → el preview se elimina automáticamente
 
 ### URL de Preview
 
-La URL de preview será diferente para cada PR y se actualizará automáticamente con cada nuevo commit. Ejemplo:
+Cada PR tiene una URL única basada en su número:
 
 ```
-Preview URL: https://crm-ventas-pr-123.netlify.app
+https://santiago-arcilag.github.io/CRM-VENTAS/pr-123/
 ```
+
+Donde `123` es el número del pull request.
+
+📖 **Guía detallada:** Ver [PREVIEW_SETUP.md](./PREVIEW_SETUP.md) para más información sobre el funcionamiento interno y troubleshooting.
+
+### Tecnología
+
+- **GitHub Actions** (`.github/workflows/pr-preview.yml`): Automatiza el build y deploy
+- **GitHub Pages** (branch `gh-pages`): Hospeda los previews
+- **Vite**: Configura dinámicamente el base path según el PR
 
 ### Variables de Entorno
 
