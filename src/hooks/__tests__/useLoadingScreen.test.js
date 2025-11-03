@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { renderHook, waitFor, act } from '@testing-library/react'
+import { renderHook, act } from '@testing-library/react'
 import useLoadingScreen from '../useLoadingScreen'
 
 describe('useLoadingScreen', () => {
@@ -74,7 +74,7 @@ describe('useLoadingScreen', () => {
     const { unmount } = renderHook(() => useLoadingScreen(3000))
 
     // Espiar clearTimeout
-    const clearTimeoutSpy = vi.spyOn(global, 'clearTimeout')
+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout')
 
     // Desmontar el hook
     unmount()
