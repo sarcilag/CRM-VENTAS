@@ -72,7 +72,7 @@ jobs:
           path: node_modules
       
       - name: Build
-        run: npx vite build
+        run: npm run build
       
       - name: Setup Pages
         uses: actions/configure-pages@v5
