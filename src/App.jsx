@@ -104,6 +104,7 @@ function App() {
                 prospects={prospects}
                 selectedProspect={selectedProspect}
                 onSelectProspect={setSelectedProspect}
+                addToast={addToast}
               />
               <DetailPanel 
                 type="prospect" 

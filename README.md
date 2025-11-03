@@ -134,6 +134,15 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Integrado en LeadList y ProspectList
 - ✅ Optimización con useMemo
 
+### Fase 15: Copy to Clipboard
+- ✅ Custom hook `useCopyToClipboard` para lógica de copiado
+- ✅ Integración con sistema de notificaciones (toast)
+- ✅ Botón de copiar email en LeadList y ProspectList
+- ✅ Icono de Copy (lucide-react)
+- ✅ Manejo de errores con toast de error
+- ✅ stopPropagation para evitar selección del item
+- ✅ Simplificación de código siguiendo principio DRY
+
 ## 🎨 Decisiones de Arquitectura
 
 ### Gestión de Estado
@@ -156,6 +165,12 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - **useMemo**: Optimiza rendimiento evitando recálculos innecesarios
 - **Campos de búsqueda**: firstName, lastName, email, nationalId
 - **Algoritmo**: Búsqueda por inclusión de substring, case-insensitive
+
+### Clipboard
+- **Custom Hook**: useCopyToClipboard maneja copiado y notificaciones
+- **Clipboard API**: navigator.clipboard.writeText para copiar texto
+- **Toast Integration**: Notificaciones de éxito/error automáticas
+- **DRY Principle**: Lógica centralizada en hook, componentes simplificados
 
 ### Componentes Reutilizables
 - Patrón de composición para reducir duplicación

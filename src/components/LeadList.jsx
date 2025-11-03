@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Phone, Clock, User } from 'lucide-react'
+import { Mail, Phone, Clock, User, Copy } from 'lucide-react'
 import { 
   validateNationalRegistry, 
   validateJudicialRecords, 
@@ -8,11 +8,13 @@ import {
 import ValidationStatus from './ValidationStatus'
 import SearchBar from './SearchBar'
 import useSearch from '../hooks/useSearch'
+import useCopyToClipboard from '../hooks/useCopyToClipboard'
 
 function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelectLead }) {
   const [validatingLeads, setValidatingLeads] = useState({})
   const [validationStatuses, setValidationStatuses] = useState({})
   const { searchQuery, setSearchQuery, filteredItems: filteredLeads } = useSearch(leads)
+  const { copyToClipboard } = useCopyToClipboard(addToast)
 
   const handleValidate = async (lead) => {
     // Marcar este lead como validando
@@ -109,6 +111,11 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
           onChange={setSearchQuery}
           placeholder="Buscar por nombre, email o ID..."
         />
+        {searchQuery && (
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+            Mostrando {filteredLeads.length} de {leads.length} leads
+          </p>
+        )}
       </div>
       
       {filteredLeads.length === 0 ? (
@@ -150,6 +157,13 @@ function LeadList({ leads, onConvertToProspect, addToast, selectedLead, onSelect
                   <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                     <Mail className="w-3 h-3" />
                     <span>{lead.email}</span>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); copyToClipboard(lead.email); }}
+                      className="ml-1 p-0.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
+                      title="Copiar email"
+                    >
+                      <Copy className="w-3 h-3" />
+                    </button>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                     <Phone className="w-3 h-3" />
