@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './index.css'
 import Header from './components/Header'
 import LeadList from './components/LeadList'
@@ -7,31 +6,24 @@ import ToastContainer from './components/ToastContainer'
 import Tabs from './components/Tabs'
 import DetailPanel from './components/DetailPanel'
 import LoadingScreen from './components/LoadingScreen'
-import { leads as initialLeads, prospects as initialProspects } from './data/mockData'
+import { CRMProvider, useCRM } from './context/CRMContext'
 import useToast from './hooks/useToast'
 import useLoadingScreen from './hooks/useLoadingScreen'
-import useLeadConversion from './hooks/useLeadConversion'
 
-function App() {
+function AppContent() {
   const isLoading = useLoadingScreen(3000)
-  const [leads, setLeads] = useState(initialLeads)
-  const [prospects, setProspects] = useState(initialProspects)
-  const { toasts, addToast, removeToast } = useToast()
-  const [activeTab, setActiveTab] = useState('leads') // 'leads' o 'prospects'
-  const [selectedLead, setSelectedLead] = useState(null)
-  const [selectedProspect, setSelectedProspect] = useState(null)
-
-  const { convertToProspect } = useLeadConversion({
+  const {
     leads,
-    setLeads,
     prospects,
-    setProspects,
     selectedLead,
+    selectedProspect,
+    activeTab,
     setSelectedLead,
-    setActiveTab,
     setSelectedProspect,
-    addToast
-  })
+    setActiveTab,
+    convertToProspect
+  } = useCRM()
+  const { toasts, addToast, removeToast } = useToast()
 
   // Mostrar pantalla de carga mientras se inicializa la aplicación
   if (isLoading) {
@@ -55,7 +47,12 @@ function App() {
             <>
               <LeadList 
                 leads={leads} 
-                onConvertToProspect={convertToProspect}
+                onConvertToProspect={(leadId, score) => {
+                  const prospect = convertToProspect(leadId, score)
+                  if (prospect) {
+                    addToast(`¡${prospect.firstName} ${prospect.lastName} convertido a prospecto!`, 'success')
+                  }
+                }}
                 addToast={addToast}
                 selectedLead={selectedLead}
                 onSelectLead={setSelectedLead}
@@ -84,6 +81,14 @@ function App() {
 
       <ToastContainer toasts={toasts} removeToast={removeToast} />
     </div>
+  )
+}
+
+function App() {
+  return (
+    <CRMProvider>
+      <AppContent />
+    </CRMProvider>
   )
 }
 

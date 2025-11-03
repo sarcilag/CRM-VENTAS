@@ -152,6 +152,16 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 - ✅ Hooks reutilizables y testeables
 - ✅ Código más limpio y mantenible
 
+### Fase 17: Context API para Estado Global
+- ✅ Crear `CRMContext` para gestión centralizada de datos
+- ✅ Mover estado de leads y prospects al contexto
+- ✅ Mover estado de selección (selectedLead, selectedProspect) al contexto
+- ✅ Mover activeTab al contexto
+- ✅ Función convertToProspect en el contexto
+- ✅ Hook `useCRM` para acceso fácil al contexto
+- ✅ Eliminar prop drilling en toda la aplicación
+- ✅ Arquitectura más escalable y mantenible
+
 ## 🎨 Decisiones de Arquitectura
 
 ### Gestión de Estado
@@ -184,10 +194,17 @@ Sistema de gestión de leads y conversión a prospectos con validaciones automat
 ### Custom Hooks Arquitectura
 - **useToast**: Gestión centralizada de sistema de notificaciones
 - **useLoadingScreen**: Manejo de pantalla de carga con timer configurable
-- **useLeadConversion**: Lógica completa de conversión lead → prospecto
 - **useCopyToClipboard**: Operaciones de clipboard con feedback
 - **useSearch**: Filtrado y búsqueda en tiempo real
 - **Beneficios**: Código reutilizable, testeable, y siguiendo Single Responsibility Principle
+
+### Context API
+- **CRMContext**: Estado global para leads, prospects, y selecciones
+- **Provider Pattern**: CRMProvider envuelve la aplicación
+- **Custom Hook**: useCRM para acceso al contexto desde cualquier componente
+- **Eliminación de Prop Drilling**: No más pasar props por múltiples niveles
+- **Estado Centralizado**: leads, prospects, selectedLead, selectedProspect, activeTab
+- **Acciones Centralizadas**: convertToProspect definida en un solo lugar
 
 ### Componentes Reutilizables
 - Patrón de composición para reducir duplicación
