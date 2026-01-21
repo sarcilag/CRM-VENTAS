@@ -4,11 +4,7 @@ const ThemeContext = createContext()
 
 export function ThemeProvider({ children }) {
   const [isDark, setIsDark] = useState(() => {
-    // Leer preferencia guardada o usar preferencia del sistema
-    const saved = localStorage.getItem('theme')
-    if (saved) {
-      return saved === 'dark'
-    }
+    // Usar preferencia del sistema
     return window.matchMedia('(prefers-color-scheme: dark)').matches
   })
 
@@ -19,9 +15,24 @@ export function ThemeProvider({ children }) {
     } else {
       document.documentElement.classList.remove('dark')
     }
-    // Guardar preferencia
-    localStorage.setItem('theme', isDark ? 'dark' : 'light')
   }, [isDark])
+
+  useEffect(() => {
+    // Escuchar cambios en la preferencia del sistema
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    
+    const handleChange = (e) => {
+      setIsDark(e.matches)
+    }
+
+    // Agregar listener
+    mediaQuery.addEventListener('change', handleChange)
+
+    // Limpiar listener al desmontar
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange)
+    }
+  }, [])
 
   const toggleTheme = () => {
     setIsDark(prev => !prev)
