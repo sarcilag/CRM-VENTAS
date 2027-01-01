@@ -1,34 +1,49 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 
 const ThemeContext = createContext()
+const THEME_STORAGE_KEY = 'theme'
+
+function getInitialTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY)
+    if (stored === 'dark' || stored === 'light') {
+      return stored === 'dark'
+    }
+  } catch {
+    // localStorage may be unavailable (private mode, blocked storage)
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
 
 export function ThemeProvider({ children }) {
-  const [isDark, setIsDark] = useState(() => {
-    // Usar preferencia del sistema
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-  })
+  const [isDark, setIsDark] = useState(getInitialTheme)
 
   useEffect(() => {
-    // Aplicar la clase al HTML
+    // Apply the theme class to <html>
     if (isDark) {
       document.documentElement.classList.add('dark')
     } else {
       document.documentElement.classList.remove('dark')
     }
+
+    // Persist the explicit user/system preference
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light')
+    } catch {
+      // Ignore storage errors; theme still works for the session
+    }
   }, [isDark])
 
   useEffect(() => {
-    // Escuchar cambios en la preferencia del sistema
+    // Listen to system preference changes
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    
+
     const handleChange = (e) => {
       setIsDark(e.matches)
     }
 
-    // Agregar listener
     mediaQuery.addEventListener('change', handleChange)
 
-    // Limpiar listener al desmontar
     return () => {
       mediaQuery.removeEventListener('change', handleChange)
     }
