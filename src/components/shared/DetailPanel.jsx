@@ -12,11 +12,11 @@ function DetailPanel() {
   const config = {
     lead: {
       title: 'Selecciona un lead',
-      description: 'Haz clic en cualquier fila para inspeccionar el perfil, ejecutar la calificación o agregar notas.',
+      description: 'Haz clic en una fila para revisar el perfil, ejecutar la calificación o agregar notas.',
     },
     prospect: {
       title: 'Selecciona un prospecto',
-      description: 'Haz clic en un prospecto calificado para revisar su desglose de score y el historial comercial.',
+      description: 'Haz clic en un prospecto aprobado para ver su desglose de score y el historial comercial.',
     },
   }
 
@@ -36,15 +36,15 @@ function DetailPanel() {
         {selectedItem ? (
           detailsContent
         ) : (
-          <div className="bg-paper-card dark:bg-obsidian-card rounded-md border border-paper-border dark:border-obsidian-border p-10">
+          <div className="bg-white dark:bg-night-panel rounded-2xl border border-slate-200 dark:border-night-border shadow-card p-10">
             <div className="flex flex-col items-center justify-center text-center">
-              <div className="w-12 h-12 rounded-md bg-paper-surface dark:bg-obsidian-surface border border-paper-border dark:border-obsidian-border flex items-center justify-center mb-4">
-                <User className="w-6 h-6 text-ink-muted dark:text-ink-lightMuted" />
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-night-subtle border border-slate-200 dark:border-night-borderStrong flex items-center justify-center mb-4">
+                <User className="w-5 h-5 text-slate-500 dark:text-slate-400" />
               </div>
-              <h3 className="font-serif text-xl text-ink dark:text-ink-light mb-1.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-50 mb-1.5">
                 {config[type].title}
               </h3>
-              <p className="text-xs text-ink-muted dark:text-ink-lightMuted max-w-xs leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed">
                 {config[type].description}
               </p>
             </div>
@@ -55,22 +55,22 @@ function DetailPanel() {
       {/* Mobile: hoja inferior */}
       {selectedItem && (
         <div
-          className="lg:hidden fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-sm"
+          className="lg:hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm"
           onClick={closePanel}
         >
           <div
-            className="absolute bottom-0 left-0 right-0 bg-paper dark:bg-obsidian border-t border-paper-border dark:border-obsidian-border rounded-t-xl max-h-[88vh] overflow-y-auto animate-slide-up shadow-2xl"
+            className="absolute bottom-0 left-0 right-0 bg-[#F8FAFC] dark:bg-night-canvas border-t border-slate-200 dark:border-night-borderStrong rounded-t-2xl max-h-[88vh] overflow-y-auto animate-slide-up shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 bg-paper/95 dark:bg-obsidian/95 backdrop-blur-sm border-b border-paper-border dark:border-obsidian-border px-4 py-3 flex justify-between items-center">
-              <h2 className="font-serif text-lg text-ink dark:text-ink-light">
+            <div className="sticky top-0 z-10 bg-white/95 dark:bg-night-panel/95 backdrop-blur-sm border-b border-slate-200 dark:border-night-border px-4 py-3.5 flex justify-between items-center">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-50">
                 Ficha de {type === 'lead' ? 'lead' : 'prospecto'}
               </h2>
               <button
                 type="button"
                 onClick={closePanel}
                 aria-label="Cerrar ficha"
-                className="p-1.5 rounded-md hover:bg-paper-surface dark:hover:bg-obsidian-surface text-ink-muted dark:text-ink-lightMuted"
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-night-subtle text-slate-500 dark:text-slate-400"
               >
                 <X className="w-5 h-5" />
               </button>

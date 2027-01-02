@@ -24,17 +24,17 @@ describe('Avatar', () => {
     expect(avatarDiv).toHaveClass('w-12', 'h-12')
   })
 
-  it('aplica el acento vermilion por defecto', () => {
+  it('aplica el acento cobalt por defecto', () => {
     const { container } = render(<Avatar firstName="Carlos" lastName="Ruiz" />)
 
     const avatarDiv = container.firstChild
-    expect(avatarDiv).toHaveClass('bg-vermilion')
+    expect(avatarDiv).toHaveClass('bg-cobalt-600')
   })
 
   it('aplica el color emerald cuando se especifica emerald o green', () => {
     const { container } = render(<Avatar firstName="Luis" lastName="Martínez" color="green" />)
 
     const avatarDiv = container.firstChild
-    expect(avatarDiv).toHaveClass('bg-signal-emerald')
+    expect(avatarDiv).toHaveClass('bg-emerald-600')
   })
 })

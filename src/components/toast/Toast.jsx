@@ -18,24 +18,24 @@ function Toast({ message, type = 'info', onClose }) {
 
   const accents = {
     success: {
-      bar: 'bg-signal-emerald dark:bg-signal-emeraldDark',
+      bar: 'bg-emerald-600 dark:bg-emerald-400',
       icon: CheckCircle2,
-      iconClass: 'text-signal-emerald dark:text-signal-emeraldDark',
+      iconClass: 'text-emerald-600 dark:text-emerald-400',
     },
     error: {
-      bar: 'bg-signal-rose dark:bg-signal-roseDark',
+      bar: 'bg-rose-600 dark:bg-rose-400',
       icon: XCircle,
-      iconClass: 'text-signal-rose dark:text-signal-roseDark',
+      iconClass: 'text-rose-600 dark:text-rose-400',
     },
     info: {
-      bar: 'bg-vermilion dark:bg-vermilion-dark',
+      bar: 'bg-cobalt-600 dark:bg-cobalt-400',
       icon: Info,
-      iconClass: 'text-vermilion dark:text-vermilion-dark',
+      iconClass: 'text-cobalt-600 dark:text-cobalt-400',
     },
     warning: {
-      bar: 'bg-signal-amber dark:bg-signal-amberDark',
+      bar: 'bg-amber-500 dark:bg-amber-400',
       icon: AlertTriangle,
-      iconClass: 'text-signal-amber dark:text-signal-amberDark',
+      iconClass: 'text-amber-600 dark:text-amber-400',
     },
   }
 
@@ -45,7 +45,7 @@ function Toast({ message, type = 'info', onClose }) {
   return (
     <div
       role="status"
-      className="relative overflow-hidden bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border text-ink dark:text-ink-light pl-4 pr-3 py-3 rounded-md shadow-lg flex items-center gap-3 min-w-[290px] max-w-sm animate-slide-in"
+      className="relative overflow-hidden bg-white dark:bg-night-panel border border-slate-200 dark:border-night-borderStrong text-slate-900 dark:text-slate-100 pl-4 pr-3 py-3 rounded-xl shadow-lg shadow-slate-900/10 flex items-center gap-3 min-w-[290px] max-w-sm animate-slide-in"
     >
       <span className={`absolute left-0 top-0 bottom-0 w-1 ${config.bar}`} aria-hidden="true" />
       <Icon className={`w-4 h-4 shrink-0 ${config.iconClass}`} />
@@ -54,7 +54,7 @@ function Toast({ message, type = 'info', onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Cerrar notificación"
-        className="p-1 rounded text-ink-muted hover:text-ink dark:text-ink-lightMuted dark:hover:text-ink-light transition-colors"
+        className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-night-subtle transition-colors"
       >
         <X className="w-3.5 h-3.5" />
       </button>

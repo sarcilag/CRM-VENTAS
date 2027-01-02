@@ -2,44 +2,59 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D94A1E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><path d='M9 10.5L16 22.5L23 10.5' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/><circle cx='16' cy='10.5' r='2' fill='%2393C5FD'/></svg>"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F7F5F0" />
+    <meta name="theme-color" content="#F8FAFC" />
 
     <!-- Primary Meta Tags -->
-    <title>CRM Ventas | Calificación y Pipeline Comercial</title>
-    <meta name="title" content="CRM Ventas | Calificación y Pipeline Comercial" />
-    <meta name="description" content="Espacio de trabajo para gestionar leads, ejecutar validaciones en paralelo y calificar prospectos. Construido con React 19, Vite y Tailwind CSS." />
+    <title>Vértice | CRM Ventas y Calificación de Pipeline</title>
+    <meta name="title" content="Vértice | CRM Ventas y Calificación de Pipeline" />
+    <meta
+      name="description"
+      content="Espacio de trabajo para gestionar leads, ejecutar validaciones en paralelo y calificar prospectos. Construido con React 19, Vite y Tailwind CSS."
+    />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sarcilag.github.io/CRM-VENTAS/" />
-    <meta property="og:title" content="CRM Ventas | Calificación y Pipeline Comercial" />
-    <meta property="og:description" content="Espacio de trabajo para gestionar leads, ejecutar validaciones en paralelo y calificar prospectos. Construido con React 19, Vite y Tailwind CSS." />
+    <meta property="og:title" content="Vértice | CRM Ventas y Calificación de Pipeline" />
+    <meta
+      property="og:description"
+      content="Espacio de trabajo para gestionar leads, ejecutar validaciones en paralelo y calificar prospectos. Construido con React 19, Vite y Tailwind CSS."
+    />
     <meta property="og:image" content="https://sarcilag.github.io/CRM-VENTAS/og-image.svg" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://sarcilag.github.io/CRM-VENTAS/" />
-    <meta property="twitter:title" content="CRM Ventas | Calificación y Pipeline Comercial" />
-    <meta property="twitter:description" content="Espacio de trabajo para gestionar leads, ejecutar validaciones en paralelo y calificar prospectos. Construido con React 19, Vite y Tailwind CSS." />
+    <meta property="twitter:title" content="Vértice | CRM Ventas y Calificación de Pipeline" />
+    <meta
+      property="twitter:description"
+      content="Espacio de trabajo para gestionar leads, ejecutar validaciones en paralelo y calificar prospectos. Construido con React 19, Vite y Tailwind CSS."
+    />
     <meta property="twitter:image" content="https://sarcilag.github.io/CRM-VENTAS/og-image.svg" />
 
-    <!-- Typography: Instrument Serif, Inter, JetBrains Mono -->
+    <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <script>
-      // Aplicar tema antes de que React se monte para evitar flash
+      // Modo claro por defecto; aplicar modo oscuro antes de montar React solo si el usuario lo guardó
       (function() {
         try {
           var stored = localStorage.getItem('theme');
-          var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.classList.add('dark');
+          if (stored === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
         } catch (e) {}
       })();
     </script>

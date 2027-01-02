@@ -8,43 +8,31 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'Cambria', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        paper: {
-          DEFAULT: '#F7F5F0',
-          surface: '#EFECE5',
-          card: '#FFFFFF',
-          border: '#E2DDD4',
+        cobalt: {
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          400: '#60A5FA',
+          500: '#3B82F6',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          DEFAULT: '#2563EB',
         },
-        obsidian: {
-          DEFAULT: '#09090B',
-          card: '#111114',
-          surface: '#18181D',
-          border: '#222228',
+        night: {
+          canvas: '#0B1120',
+          panel: '#111827',
+          subtle: '#1E293B',
+          border: '#1F2937',
+          borderStrong: '#334155',
         },
-        ink: {
-          DEFAULT: '#121214',
-          muted: '#575761',
-          light: '#F4F3EF',
-          lightMuted: '#9898A2',
-        },
-        vermilion: {
-          DEFAULT: '#D94A1E',
-          hover: '#BF3E16',
-          dark: '#F26430',
-          darkHover: '#FF7847',
-        },
-        signal: {
-          emerald: '#0F766E',
-          emeraldDark: '#2DD4BF',
-          amber: '#B45309',
-          amberDark: '#F59E0B',
-          rose: '#BE123C',
-          roseDark: '#FB7185',
-        },
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(15, 23, 42, 0.05)',
+        'card-md': '0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)',
       },
     },
   },

@@ -13,8 +13,8 @@ function TabContent() {
     return (
       <Suspense
         fallback={
-          <div className="bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border rounded-md p-8 text-center text-sm text-ink-muted dark:text-ink-lightMuted">
-            Cargando analítica del pipeline...
+          <div className="bg-white dark:bg-night-panel border border-slate-200 dark:border-night-border rounded-2xl shadow-card p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            Cargando analítica del embudo...
           </div>
         }
       >
@@ -28,7 +28,7 @@ function TabContent() {
       <div className="lg:col-span-7">
         {activeTab === 'leads' ? <LeadList /> : <ProspectList />}
       </div>
-      <div className="lg:col-span-5 lg:sticky lg:top-20">
+      <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
         <DetailPanel />
       </div>
     </div>

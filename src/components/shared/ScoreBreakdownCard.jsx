@@ -10,36 +10,53 @@ function ScoreBreakdownCard({ score = 0, breakdown = [], validationMetrics }) {
 
   const ringColor =
     safeScore >= 90
-      ? 'stroke-signal-emerald dark:stroke-signal-emeraldDark'
+      ? 'stroke-emerald-600 dark:stroke-emerald-400'
       : safeScore >= 75
-        ? 'stroke-vermilion dark:stroke-vermilion-dark'
-        : 'stroke-signal-amber dark:stroke-signal-amberDark'
+        ? 'stroke-cobalt-600 dark:stroke-cobalt-400'
+        : 'stroke-amber-500 dark:stroke-amber-400'
+
+  const barColor =
+    safeScore >= 90
+      ? 'bg-emerald-600 dark:bg-emerald-400'
+      : safeScore >= 75
+        ? 'bg-cobalt-600 dark:bg-cobalt-400'
+        : 'bg-indigo-500 dark:bg-indigo-400'
 
   const defaultBreakdown = [
     { key: 'registry', label: 'Registro nacional', points: 30, maxPoints: 30 },
     { key: 'judicial', label: 'Antecedentes judiciales', points: 25, maxPoints: 25 },
-    { key: 'dealValue', label: 'Valor estimado del deal', points: Math.min(25, Math.max(0, safeScore - 70)), maxPoints: 25 },
-    { key: 'completeness', label: 'Completitud del perfil', points: Math.min(20, Math.max(0, safeScore - 55 - Math.min(25, Math.max(0, safeScore - 70)))), maxPoints: 20 },
+    {
+      key: 'dealValue',
+      label: 'Valor estimado del deal',
+      points: Math.min(25, Math.max(0, safeScore - 70)),
+      maxPoints: 25,
+    },
+    {
+      key: 'completeness',
+      label: 'Completitud del perfil',
+      points: Math.min(20, Math.max(0, safeScore - 55 - Math.min(25, Math.max(0, safeScore - 70)))),
+      maxPoints: 20,
+    },
   ]
 
   const items = Array.isArray(breakdown) && breakdown.length > 0 ? breakdown : defaultBreakdown
 
   return (
-    <div className="bg-paper-surface/70 dark:bg-obsidian-surface/80 border border-paper-border dark:border-obsidian-border rounded-md p-4">
+    <div className="bg-slate-50/80 dark:bg-night-subtle/70 border border-slate-200/90 dark:border-night-borderStrong rounded-2xl p-4">
       <div className="flex items-center justify-between gap-4 mb-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Score de calificación
           </p>
-          <div className="flex items-baseline gap-2 mt-1">
-            <span className="font-serif text-3xl text-ink dark:text-ink-light leading-none tabular-nums">
+          <div className="flex items-baseline gap-2 mt-1.5">
+            <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-none tabular-nums">
               {safeScore}
             </span>
-            <span className="font-mono text-xs text-ink-muted dark:text-ink-lightMuted">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
               / 100 pts
             </span>
           </div>
-          <span className="inline-flex items-center mt-2 px-2 py-0.5 rounded text-[11px] font-medium bg-signal-emerald/10 text-signal-emerald dark:bg-signal-emeraldDark/15 dark:text-signal-emeraldDark">
+          <span className="inline-flex items-center mt-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
             Nivel {tier.label} ({tier.range})
           </span>
         </div>
@@ -53,7 +70,7 @@ function ScoreBreakdownCard({ score = 0, breakdown = [], validationMetrics }) {
               r={radius}
               fill="none"
               strokeWidth="6"
-              className="stroke-paper-border dark:stroke-obsidian-border"
+              className="stroke-slate-200 dark:stroke-slate-700"
             />
             <circle
               cx="42"
@@ -67,27 +84,27 @@ function ScoreBreakdownCard({ score = 0, breakdown = [], validationMetrics }) {
               className={`${ringColor} transition-all duration-500`}
             />
           </svg>
-          <span className="absolute font-mono text-sm font-semibold text-ink dark:text-ink-light tabular-nums">
+          <span className="absolute font-mono text-sm font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
             {safeScore}%
           </span>
         </div>
       </div>
 
       {/* Desglose por factor */}
-      <div className="space-y-2.5 pt-3 border-t border-paper-border dark:border-obsidian-border">
+      <div className="space-y-3 pt-3.5 border-t border-slate-200/80 dark:border-night-borderStrong">
         {items.map((factor) => {
           const pct = factor.maxPoints > 0 ? Math.round((factor.points / factor.maxPoints) * 100) : 0
           return (
             <div key={factor.key}>
-              <div className="flex items-center justify-between text-xs mb-1">
-                <span className="text-ink dark:text-ink-light">{factor.label}</span>
-                <span className="font-mono text-[11px] text-ink-muted dark:text-ink-lightMuted tabular-nums">
+              <div className="flex items-center justify-between text-xs mb-1.5">
+                <span className="font-medium text-slate-700 dark:text-slate-200">{factor.label}</span>
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                   {factor.points}/{factor.maxPoints}
                 </span>
               </div>
-              <div className="w-full h-1.5 bg-paper-border dark:bg-obsidian-border rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-slate-200/90 dark:bg-slate-800 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-signal-emerald dark:bg-signal-emeraldDark rounded-full transition-all duration-500"
+                  className={`h-full ${barColor} rounded-full transition-all duration-500`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -96,12 +113,18 @@ function ScoreBreakdownCard({ score = 0, breakdown = [], validationMetrics }) {
         })}
       </div>
 
-      {/* Tiempos medidos */}
+      {/* Latencias medidas */}
       {validationMetrics && (
-        <div className="mt-4 pt-3 border-t border-paper-border dark:border-obsidian-border flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono text-ink-muted dark:text-ink-lightMuted tabular-nums">
-          <span>Registro: {validationMetrics.registryMs} ms</span>
-          <span>Antecedentes: {validationMetrics.judicialMs} ms</span>
-          <span>Score: {validationMetrics.scoreMs} ms</span>
+        <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-night-borderStrong flex flex-wrap gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="px-2 py-0.5 rounded-md bg-white dark:bg-night-panel border border-slate-200/80 dark:border-night-borderStrong">
+            Registro: {validationMetrics.registryMs} ms
+          </span>
+          <span className="px-2 py-0.5 rounded-md bg-white dark:bg-night-panel border border-slate-200/80 dark:border-night-borderStrong">
+            Antecedentes: {validationMetrics.judicialMs} ms
+          </span>
+          <span className="px-2 py-0.5 rounded-md bg-white dark:bg-night-panel border border-slate-200/80 dark:border-night-borderStrong">
+            Score: {validationMetrics.scoreMs} ms
+          </span>
         </div>
       )}
     </div>

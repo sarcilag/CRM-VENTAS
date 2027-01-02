@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import { renderHook, act } from '@testing-library/react'
+import { render, screen, renderHook, act } from '@testing-library/react'
 import { ThemeProvider, useTheme } from '../ThemeContext'
 
 // Mock de localStorage
@@ -28,9 +27,7 @@ Object.defineProperty(window, 'matchMedia', {
 
 describe('ThemeContext', () => {
   beforeEach(() => {
-    // Limpiar localStorage antes de cada test
     localStorageMock.clear()
-    // Limpiar clase dark del documento
     document.documentElement.classList.remove('dark')
   })
 
@@ -40,6 +37,32 @@ describe('ThemeContext', () => {
     })
 
     expect(result.current.isDark).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+  })
+
+  it('mantiene modo claro por defecto si no hay preferencia guardada, incluso si el sistema prefiere oscuro', () => {
+    window.matchMedia.mockReturnValueOnce({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn()
+    })
+
+    const { result } = renderHook(() => useTheme(), {
+      wrapper: ThemeProvider
+    })
+
+    expect(result.current.isDark).toBe(false)
+  })
+
+  it('restaura modo oscuro cuando está guardado explícitamente en localStorage', () => {
+    localStorage.setItem('theme', 'dark')
+
+    const { result } = renderHook(() => useTheme(), {
+      wrapper: ThemeProvider
+    })
+
+    expect(result.current.isDark).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
   })
 
   it('cambia el tema cuando se llama toggleTheme', () => {
@@ -47,17 +70,14 @@ describe('ThemeContext', () => {
       wrapper: ThemeProvider
     })
 
-    // Estado inicial
     expect(result.current.isDark).toBe(false)
 
-    // Cambiar a dark
     act(() => {
       result.current.toggleTheme()
     })
 
     expect(result.current.isDark).toBe(true)
 
-    // Cambiar de vuelta a light
     act(() => {
       result.current.toggleTheme()
     })
@@ -66,7 +86,6 @@ describe('ThemeContext', () => {
   })
 
   it('lanza error cuando useTheme se usa fuera del ThemeProvider', () => {
-    // Necesitamos suprimir el error en consola para el test
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
     expect(() => {
@@ -91,14 +110,12 @@ describe('ThemeContext', () => {
       wrapper: ThemeProvider
     })
 
-    // Cambiar a dark
     act(() => {
       result.current.toggleTheme()
     })
 
     expect(localStorage.getItem('theme')).toBe('dark')
 
-    // Cambiar a light
     act(() => {
       result.current.toggleTheme()
     })

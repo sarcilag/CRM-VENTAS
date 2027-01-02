@@ -50,69 +50,78 @@ function PipelineKPIs() {
       value: String(metrics.activeLeadsCount),
       meta:
         metrics.rejectedCount > 0
-          ? `${metrics.pendingCount} pendientes · ${metrics.rejectedCount} rechazados`
+          ? `${metrics.pendingCount} pendientes, ${metrics.rejectedCount} rechazados`
           : `${metrics.pendingCount} listos para validar`,
       icon: Users,
-      accent: 'text-vermilion dark:text-vermilion-dark',
+      iconWell: 'bg-cobalt-50 text-cobalt-600 dark:bg-cobalt-500/15 dark:text-cobalt-400',
     },
     {
       id: 'qualified-prospects',
-      label: 'Prospectos calificados',
+      label: 'Prospectos aprobados',
       value: String(metrics.qualifiedCount),
       meta: `${metrics.excellentCount} en nivel Excelente (90+)`,
       icon: UserCheck,
-      accent: 'text-signal-emerald dark:text-signal-emeraldDark',
+      iconWell: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400',
     },
     {
       id: 'conversion-score',
       label: 'Conversión y score',
       value: `${metrics.conversionRate}%`,
       secondaryValue: `${metrics.averageScore}/100`,
-      meta: 'Tasa sobre total · Score promedio',
+      meta: 'Tasa aprobada y score promedio',
       icon: TrendingUp,
-      accent: 'text-ink dark:text-ink-light',
+      iconWell: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400',
     },
     {
       id: 'pipeline-value',
       label: 'Valor del pipeline',
       value: formatCurrency(metrics.totalPipelineValue),
-      meta: `Calificado ${formatCurrency(metrics.prospectsValue)} · Leads ${formatCurrency(metrics.leadsValue)}`,
+      meta: `Aprobado ${formatCurrency(metrics.prospectsValue)} · En cola ${formatCurrency(metrics.leadsValue)}`,
       icon: DollarSign,
-      accent: 'text-vermilion dark:text-vermilion-dark',
+      iconWell: 'bg-slate-100 text-slate-700 dark:bg-night-subtle dark:text-slate-200',
     },
   ]
 
   return (
     <section
       aria-label="Resumen del pipeline"
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6"
+      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6"
     >
       {cards.map((card) => {
         const Icon = card.icon
         return (
           <article
             key={card.id}
-            className="bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border rounded-md p-4 transition-colors"
+            className="bg-white dark:bg-night-panel border border-slate-200 dark:border-night-border rounded-2xl p-4 sm:p-5 shadow-card transition-colors"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted">
-                {card.label}
-              </span>
-              <Icon className={`w-4 h-4 ${card.accent}`} />
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {card.label}
+                </p>
+                <div className="flex items-baseline gap-2 mt-2">
+                  <p className="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-none tabular-nums">
+                    {card.value}
+                  </p>
+                  {card.secondaryValue && (
+                    <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 tabular-nums">
+                      {card.secondaryValue}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${card.iconWell}`}
+              >
+                <Icon className="w-[18px] h-[18px]" />
+              </div>
             </div>
 
-            <div className="flex items-baseline gap-2.5">
-              <p className="font-serif text-3xl sm:text-[34px] leading-none text-ink dark:text-ink-light tabular-nums">
-                {card.value}
-              </p>
-              {card.secondaryValue && (
-                <span className="font-mono text-xs font-medium px-1.5 py-0.5 rounded bg-paper-surface dark:bg-obsidian-surface text-signal-emerald dark:text-signal-emeraldDark tabular-nums">
-                  {card.secondaryValue}
-                </span>
-              )}
-            </div>
-
-            <p className="text-xs text-ink-muted dark:text-ink-lightMuted mt-2 truncate" title={card.meta}>
+            <p
+              className="text-xs text-slate-500 dark:text-slate-400 mt-3 truncate"
+              title={card.meta}
+            >
               {card.meta}
             </p>
           </article>

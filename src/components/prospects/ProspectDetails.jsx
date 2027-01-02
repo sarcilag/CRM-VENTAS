@@ -14,6 +14,7 @@ import useCopyToClipboard from '../../hooks/useCopyToClipboard'
 import { useCRM } from '../../context/CRMContext'
 import { useToastContext } from '../../context/ToastContext'
 import { formatCurrency } from '../../utils/formatters'
+import { getSourceBadgeClass } from '../../utils/channelStyles'
 
 function ProspectDetails({ prospect }) {
   const { addNote } = useCRM()
@@ -26,9 +27,9 @@ function ProspectDetails({ prospect }) {
   }
 
   return (
-    <div className="bg-paper-card dark:bg-obsidian-card rounded-md border border-paper-border dark:border-obsidian-border overflow-hidden transition-colors">
+    <div className="bg-white dark:bg-night-panel rounded-2xl border border-slate-200 dark:border-night-border shadow-card overflow-hidden transition-colors">
       {/* Encabezado */}
-      <div className="p-5 border-b border-paper-border dark:border-obsidian-border bg-paper-surface/50 dark:bg-obsidian-surface/50">
+      <div className="p-5 border-b border-slate-200/80 dark:border-night-border bg-slate-50/70 dark:bg-night-subtle/40">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
             <Avatar
@@ -38,28 +39,32 @@ function ProspectDetails({ prospect }) {
               color="emerald"
             />
             <div className="min-w-0">
-              <h3 className="font-serif text-2xl leading-tight text-ink dark:text-ink-light truncate">
+              <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">
                 {prospect.firstName} {prospect.lastName}
               </h3>
-              <p className="text-xs text-ink-muted dark:text-ink-lightMuted truncate mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                 {prospect.role || 'Contacto principal'} · {prospect.company || 'Sin empresa'}
               </p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded text-xs font-medium bg-signal-emerald/10 text-signal-emerald dark:bg-signal-emeraldDark/15 dark:text-signal-emeraldDark">
+          <span className="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            Calificado
+            Aprobado
           </span>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1 font-mono font-semibold px-2.5 py-1 rounded bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border text-ink dark:text-ink-light tabular-nums">
-            <DollarSign className="w-3.5 h-3.5 text-signal-emerald dark:text-signal-emeraldDark" />
+          <span className="inline-flex items-center gap-1 font-mono font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-night-panel border border-slate-200 dark:border-night-borderStrong text-slate-900 dark:text-slate-100 tabular-nums shadow-card">
+            <DollarSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             {formatCurrency(prospect.dealValue)} USD
           </span>
-          <span className="font-mono px-2.5 py-1 rounded bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border text-ink-muted dark:text-ink-lightMuted">
-            Canal: {prospect.source || 'Inbound'}
+          <span
+            className={`font-medium px-2.5 py-1 rounded-full border ${getSourceBadgeClass(
+              prospect.source
+            )}`}
+          >
+            {prospect.source || 'Inbound'}
           </span>
         </div>
       </div>
@@ -99,7 +104,7 @@ function ProspectDetails({ prospect }) {
           />
         </div>
 
-        {/* Score Ring + desglose transparente de 4 factores */}
+        {/* Score Ring + desglose de 4 factores */}
         <ScoreBreakdownCard
           score={prospect.score}
           breakdown={prospect.scoreBreakdown}

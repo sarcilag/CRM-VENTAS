@@ -1,80 +1,69 @@
 import { motion } from 'framer-motion'
-import { Users, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 
 function LoadingScreen() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 flex items-center justify-center">
-      <div className="text-center">
-        {/* Logo animado */}
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-night-canvas flex items-center justify-center px-6">
+      <div className="text-center max-w-xs w-full">
         <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ 
-            duration: 0.8, 
-            ease: "easeOut",
-            type: "spring",
-            stiffness: 100
-          }}
-          className="mb-8 inline-block"
+          initial={{ scale: 0.85, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-6 inline-flex"
         >
-          <div className="bg-white p-6 rounded-2xl shadow-2xl">
-            <Users className="w-20 h-20 text-blue-600" />
+          <div className="w-16 h-16 rounded-2xl bg-cobalt-600 text-white flex items-center justify-center shadow-lg shadow-cobalt-600/25">
+            <svg
+              viewBox="0 0 24 24"
+              className="w-9 h-9"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M5.5 7.5L12 18.5L18.5 7.5"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="7.5" r="2" fill="#BFDBFE" />
+            </svg>
           </div>
         </motion.div>
 
-        {/* Título */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ delay: 0.15, duration: 0.4 }}
         >
-          <h1 className="text-white text-4xl font-bold mb-2">CRM de Ventas</h1>
-          <p className="text-blue-200 text-lg mb-8">
-            Sistema de Gestión de Pipeline
+          <h1 className="text-slate-900 dark:text-slate-50 text-2xl font-bold tracking-tight mb-1">
+            Vértice
+          </h1>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
+            CRM Ventas y calificación comercial
           </p>
         </motion.div>
 
-        {/* Spinner de carga */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="flex flex-col items-center gap-4"
+          transition={{ delay: 0.3, duration: 0.4 }}
+          className="flex flex-col items-center gap-3"
         >
-          <Loader2 className="w-8 h-8 text-white animate-spin" />
-          <p className="text-blue-100 text-sm">Cargando aplicación...</p>
+          <Loader2 className="w-5 h-5 text-cobalt-600 dark:text-cobalt-400 animate-spin" />
+          <p className="text-slate-500 dark:text-slate-400 text-xs font-medium">
+            Preparando espacio de trabajo...
+          </p>
         </motion.div>
 
-        {/* Barra de progreso */}
-        <motion.div
-          initial={{ opacity: 0, width: 0 }}
-          animate={{ opacity: 1, width: 240 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-8 mx-auto"
-        >
-          <div className="bg-blue-800/50 rounded-full h-1.5 overflow-hidden">
-            <motion.div
-              initial={{ width: "0%" }}
-              animate={{ width: "100%" }}
-              transition={{ 
-                delay: 1, 
-                duration: 2,
-                ease: "easeInOut"
-              }}
-              className="bg-white h-full rounded-full"
-            />
-          </div>
-        </motion.div>
-
-        {/* Versión */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="text-blue-300 text-xs mt-12"
-        >
-          Versión 1.0.0
-        </motion.p>
+        <div className="mt-6 w-48 mx-auto bg-slate-200 dark:bg-night-subtle rounded-full h-1.5 overflow-hidden">
+          <motion.div
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ delay: 0.2, duration: 1.6, ease: 'easeInOut' }}
+            className="bg-cobalt-600 dark:bg-cobalt-400 h-full rounded-full"
+          />
+        </div>
       </div>
     </div>
   )

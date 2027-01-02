@@ -27,20 +27,20 @@ function InfoField({
 
   return (
     <div
-      className={`bg-paper-surface/70 dark:bg-obsidian-surface/80 border border-paper-border dark:border-obsidian-border rounded-md ${sizeClasses.container} transition-colors`}
+      className={`bg-slate-50/80 dark:bg-night-subtle/70 border border-slate-200/80 dark:border-night-borderStrong rounded-xl ${sizeClasses.container} transition-colors`}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2.5">
         <IconComponent
-          className={`${sizeClasses.icon} text-ink-muted dark:text-ink-lightMuted mt-0.5 shrink-0`}
+          className={`${sizeClasses.icon} text-slate-400 dark:text-slate-500 mt-0.5 shrink-0`}
         />
         <div className="flex-1 min-w-0">
           <label
-            className={`${sizeClasses.label} font-medium text-ink-muted dark:text-ink-lightMuted block`}
+            className={`${sizeClasses.label} font-semibold text-slate-500 dark:text-slate-400 block`}
           >
             {label}
           </label>
           <p
-            className={`${sizeClasses.value} ${mono ? 'font-mono tabular-nums' : ''} text-ink dark:text-ink-light font-medium truncate`}
+            className={`${sizeClasses.value} ${mono ? 'font-mono tabular-nums' : ''} text-slate-900 dark:text-slate-100 font-medium truncate`}
             title={String(value ?? '')}
           >
             {value}
@@ -53,7 +53,7 @@ function InfoField({
               e.stopPropagation()
               onCopy(String(value), label)
             }}
-            className="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-paper-border/60 dark:text-ink-lightMuted dark:hover:text-ink-light dark:hover:bg-obsidian-border transition-colors shrink-0"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-cobalt-600 hover:bg-cobalt-50 dark:text-slate-500 dark:hover:text-cobalt-400 dark:hover:bg-cobalt-500/15 transition-colors shrink-0"
             title={`Copiar ${label.toLowerCase()}`}
             aria-label={`Copiar ${label}`}
           >

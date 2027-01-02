@@ -75,38 +75,38 @@ function AddLeadForm({ onClose }) {
   }
 
   const inputClass = (hasError) =>
-    `w-full pl-9 pr-3 py-2 text-sm bg-paper-card dark:bg-obsidian border ${
+    `w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-night-canvas border ${
       hasError
-        ? 'border-signal-rose dark:border-signal-roseDark'
-        : 'border-paper-border dark:border-obsidian-border'
-    } rounded-md text-ink dark:text-ink-light placeholder-ink-muted/60 dark:placeholder-ink-lightMuted/60 focus:outline-none focus:ring-2 focus:ring-vermilion/25 focus:border-vermilion dark:focus:border-vermilion-dark transition-colors`
+        ? 'border-rose-500 dark:border-rose-400'
+        : 'border-slate-200 dark:border-night-borderStrong'
+    } rounded-xl text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/25 focus:border-cobalt-600 dark:focus:border-cobalt-400 transition-colors`
 
   return (
     <div
-      className="fixed inset-0 bg-obsidian/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border rounded-md shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-fade-in"
+        className="bg-white dark:bg-night-panel border border-slate-200 dark:border-night-borderStrong rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-paper-border dark:border-obsidian-border bg-paper-surface/60 dark:bg-obsidian-surface/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-night-border bg-slate-50/70 dark:bg-night-subtle/40">
           <div>
-            <h2 id="modal-title" className="font-serif text-2xl text-ink dark:text-ink-light leading-tight">
+            <h2 id="modal-title" className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
               Registrar nuevo lead
             </h2>
-            <p className="text-xs text-ink-muted dark:text-ink-lightMuted mt-0.5">
-              Ingresa los datos del contacto para incorporarlo al flujo de calificación.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Completa los datos del contacto para incorporarlo al flujo de calificación.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-paper-border/60 dark:text-ink-lightMuted dark:hover:text-ink-light dark:hover:bg-obsidian-border transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-night-subtle transition-colors"
             aria-label="Cerrar formulario"
           >
             <X className="w-5 h-5" />
@@ -117,11 +117,11 @@ function AddLeadForm({ onClose }) {
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="firstName" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="firstName" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Nombre *
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   id="firstName"
@@ -132,15 +132,15 @@ function AddLeadForm({ onClose }) {
                   placeholder="Elena"
                 />
               </div>
-              {errors.firstName && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.firstName}</p>}
+              {errors.firstName && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.firstName}</p>}
             </div>
 
             <div>
-              <label htmlFor="lastName" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="lastName" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Apellido *
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   id="lastName"
@@ -151,17 +151,17 @@ function AddLeadForm({ onClose }) {
                   placeholder="Morales"
                 />
               </div>
-              {errors.lastName && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.lastName}</p>}
+              {errors.lastName && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.lastName}</p>}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="company" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="company" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Empresa *
               </label>
               <div className="relative">
-                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   id="company"
@@ -172,15 +172,15 @@ function AddLeadForm({ onClose }) {
                   placeholder="Mercado Pago Ops"
                 />
               </div>
-              {errors.company && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.company}</p>}
+              {errors.company && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.company}</p>}
             </div>
 
             <div>
-              <label htmlFor="role" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="role" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Cargo
               </label>
               <div className="relative">
-                <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   id="role"
@@ -196,11 +196,11 @@ function AddLeadForm({ onClose }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="email" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="email" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Email *
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="email"
                   id="email"
@@ -211,15 +211,15 @@ function AddLeadForm({ onClose }) {
                   placeholder="elena.morales@empresa.co"
                 />
               </div>
-              {errors.email && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.email}</p>}
+              {errors.email && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.email}</p>}
             </div>
 
             <div>
-              <label htmlFor="phone" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="phone" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Teléfono *
               </label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="tel"
                   id="phone"
@@ -230,17 +230,17 @@ function AddLeadForm({ onClose }) {
                   placeholder="+57 312 456-7890"
                 />
               </div>
-              {errors.phone && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.phone}</p>}
+              {errors.phone && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.phone}</p>}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="nationalId" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="nationalId" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 ID nacional *
               </label>
               <div className="relative">
-                <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   id="nationalId"
@@ -251,15 +251,15 @@ function AddLeadForm({ onClose }) {
                   placeholder="ID-L007"
                 />
               </div>
-              {errors.nationalId && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.nationalId}</p>}
+              {errors.nationalId && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.nationalId}</p>}
             </div>
 
             <div>
-              <label htmlFor="birthdate" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="birthdate" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Fecha de nacimiento *
               </label>
               <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="date"
                   id="birthdate"
@@ -269,13 +269,13 @@ function AddLeadForm({ onClose }) {
                   className={inputClass(errors.birthdate)}
                 />
               </div>
-              {errors.birthdate && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.birthdate}</p>}
+              {errors.birthdate && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.birthdate}</p>}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="source" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="source" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Canal de origen
               </label>
               <select
@@ -283,7 +283,7 @@ function AddLeadForm({ onClose }) {
                 name="source"
                 value={formData.source}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-sm bg-paper-card dark:bg-obsidian border border-paper-border dark:border-obsidian-border rounded-md text-ink dark:text-ink-light focus:outline-none focus:ring-2 focus:ring-vermilion/25 focus:border-vermilion dark:focus:border-vermilion-dark transition-colors"
+                className="w-full px-3 py-2 text-sm bg-white dark:bg-night-canvas border border-slate-200 dark:border-night-borderStrong rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cobalt-500/25 focus:border-cobalt-600 dark:focus:border-cobalt-400 transition-colors"
               >
                 {LEAD_SOURCES.map((source) => (
                   <option key={source} value={source}>
@@ -294,11 +294,11 @@ function AddLeadForm({ onClose }) {
             </div>
 
             <div>
-              <label htmlFor="dealValue" className="block text-xs font-medium text-ink dark:text-ink-light mb-1">
+              <label htmlFor="dealValue" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Valor estimado (USD)
               </label>
               <div className="relative">
-                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted dark:text-ink-lightMuted" />
+                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="number"
                   min="0"
@@ -311,21 +311,21 @@ function AddLeadForm({ onClose }) {
                   placeholder="25000"
                 />
               </div>
-              {errors.dealValue && <p className="mt-1 text-xs text-signal-rose dark:text-signal-roseDark">{errors.dealValue}</p>}
+              {errors.dealValue && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.dealValue}</p>}
             </div>
           </div>
 
-          <div className="flex gap-3 pt-3 border-t border-paper-border dark:border-obsidian-border">
+          <div className="flex gap-3 pt-4 border-t border-slate-200 dark:border-night-border">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2.5 text-sm font-medium rounded-md border border-paper-border dark:border-obsidian-border bg-paper-surface dark:bg-obsidian-surface text-ink dark:text-ink-light hover:bg-paper-border/60 dark:hover:bg-obsidian-border transition-colors"
+              className="flex-1 px-4 py-2.5 text-sm font-medium rounded-xl border border-slate-200 dark:border-night-borderStrong bg-white dark:bg-night-subtle text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-2.5 text-sm font-medium rounded-md bg-vermilion hover:bg-vermilion-hover dark:bg-vermilion-dark dark:hover:bg-vermilion-darkHover text-white dark:text-obsidian transition-colors inline-flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl bg-cobalt-600 hover:bg-cobalt-700 dark:bg-cobalt-500 dark:hover:bg-cobalt-600 text-white shadow-sm shadow-cobalt-600/20 transition-colors inline-flex items-center justify-center gap-2"
             >
               <Save className="w-4 h-4" />
               Guardar lead

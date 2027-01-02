@@ -9,12 +9,12 @@ function getNoteIcon(type) {
 
 function getNoteBadgeClass(type) {
   if (type === 'validation') {
-    return 'text-signal-emerald dark:text-signal-emeraldDark bg-signal-emerald/10 dark:bg-signal-emeraldDark/10'
+    return 'text-emerald-700 bg-[#ECFDF5] border-[#A7F3D0] dark:text-emerald-300 dark:bg-emerald-950/60 dark:border-emerald-800/70'
   }
   if (type === 'system') {
-    return 'text-ink-muted dark:text-ink-lightMuted bg-paper-surface dark:bg-obsidian-surface'
+    return 'text-slate-500 bg-slate-100 border-slate-200 dark:text-slate-400 dark:bg-night-subtle dark:border-night-borderStrong'
   }
-  return 'text-vermilion dark:text-vermilion-dark bg-vermilion/10 dark:bg-vermilion-dark/15'
+  return 'text-cobalt-600 bg-cobalt-50 border-cobalt-200 dark:text-cobalt-400 dark:bg-cobalt-500/15 dark:border-cobalt-500/30'
 }
 
 function ActivityTimeline({ notes = [], onAddNote }) {
@@ -28,12 +28,12 @@ function ActivityTimeline({ notes = [], onAddNote }) {
   }
 
   return (
-    <div className="border-t border-paper-border dark:border-obsidian-border pt-5 mt-5">
+    <div className="border-t border-slate-200/80 dark:border-night-border pt-5 mt-5">
       <div className="flex items-center justify-between mb-3">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-ink-muted dark:text-ink-lightMuted">
-          Historial y notas del equipo
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Historial y notas
         </h4>
-        <span className="font-mono text-[11px] text-ink-muted dark:text-ink-lightMuted tabular-nums">
+        <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
           {notes.length} {notes.length === 1 ? 'registro' : 'registros'}
         </span>
       </div>
@@ -47,12 +47,12 @@ function ActivityTimeline({ notes = [], onAddNote }) {
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Agregar nota de seguimiento comercial..."
               aria-label="Nueva nota de seguimiento"
-              className="flex-1 px-3 py-2 text-xs bg-paper-card dark:bg-obsidian border border-paper-border dark:border-obsidian-border rounded-md text-ink dark:text-ink-light placeholder-ink-muted/70 dark:placeholder-ink-lightMuted/70 focus:outline-none focus:ring-2 focus:ring-vermilion/25 focus:border-vermilion dark:focus:border-vermilion-dark transition-colors"
+              className="flex-1 px-3 py-2 text-xs bg-white dark:bg-night-canvas border border-slate-200 dark:border-night-borderStrong rounded-xl text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/25 focus:border-cobalt-600 dark:focus:border-cobalt-400 transition-colors"
             />
             <button
               type="submit"
               disabled={!draft.trim()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md bg-ink text-paper hover:bg-ink/90 dark:bg-ink-light dark:text-obsidian dark:hover:bg-ink-light/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-cobalt-500 dark:hover:bg-cobalt-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
             >
               <MessageSquarePlus className="w-3.5 h-3.5" />
               Guardar
@@ -62,30 +62,30 @@ function ActivityTimeline({ notes = [], onAddNote }) {
       )}
 
       {notes.length === 0 ? (
-        <p className="text-xs text-ink-muted dark:text-ink-lightMuted py-3">
+        <p className="text-xs text-slate-500 dark:text-slate-400 py-3">
           Todavía no hay actividad registrada para este contacto.
         </p>
       ) : (
-        <ol className="space-y-3 relative before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-px before:bg-paper-border dark:before:bg-obsidian-border">
+        <ol className="space-y-3 relative before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-night-borderStrong">
           {notes.map((entry) => {
             const Icon = getNoteIcon(entry.type)
             return (
               <li key={entry.id} className="relative pl-9">
                 <span
-                  className={`absolute left-0 top-0.5 w-7 h-7 rounded-md flex items-center justify-center border border-paper-border dark:border-obsidian-border ${getNoteBadgeClass(entry.type)}`}
+                  className={`absolute left-0 top-0.5 w-7 h-7 rounded-lg flex items-center justify-center border ${getNoteBadgeClass(entry.type)}`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                 </span>
-                <div className="bg-paper-surface/60 dark:bg-obsidian-surface/60 border border-paper-border/80 dark:border-obsidian-border rounded-md px-3 py-2">
+                <div className="bg-slate-50/80 dark:bg-night-subtle/70 border border-slate-200/80 dark:border-night-borderStrong rounded-xl px-3.5 py-2.5">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[11px] font-semibold text-ink dark:text-ink-light">
+                    <span className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">
                       {entry.author || 'Equipo Comercial'}
                     </span>
-                    <span className="font-mono text-[10px] text-ink-muted dark:text-ink-lightMuted tabular-nums">
+                    <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500 tabular-nums">
                       {entry.timestamp}
                     </span>
                   </div>
-                  <p className="text-xs text-ink-muted dark:text-ink-lightMuted leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     {entry.text}
                   </p>
                 </div>
