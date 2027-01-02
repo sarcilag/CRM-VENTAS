@@ -1,13 +1,14 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import useToast from '../hooks/useToast'
 
 const ToastContext = createContext(null)
 
 export function ToastProvider({ children }) {
   const { toasts, addToast, removeToast } = useToast()
+  const value = useMemo(() => ({ toasts, addToast, removeToast }), [toasts, addToast, removeToast])
 
   return (
-    <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+    <ToastContext.Provider value={value}>
       {children}
     </ToastContext.Provider>
   )

@@ -1,16 +1,18 @@
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 function useToast() {
   const [toasts, setToasts] = useState([])
+  const counterRef = useRef(0)
 
-  const addToast = (message, type = 'info') => {
-    const id = Date.now()
-    setToasts(prev => [...prev, { id, message, type }])
-  }
+  const addToast = useCallback((message, type = 'info') => {
+    counterRef.current += 1
+    const id = `${Date.now()}-${counterRef.current}`
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }])
+  }, [])
 
-  const removeToast = (id) => {
-    setToasts(prev => prev.filter(toast => toast.id !== id))
-  }
+  const removeToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id))
+  }, [])
 
   return { toasts, addToast, removeToast }
 }

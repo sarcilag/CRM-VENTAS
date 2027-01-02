@@ -2,8 +2,11 @@ import Toast from './Toast'
 
 function ToastContainer({ toasts, removeToast }) {
   return (
-    <div className="fixed top-4 right-4 z-50 flex flex-col gap-3">
-      {toasts.map(toast => (
+    <div
+      aria-live="polite"
+      className="fixed bottom-4 right-4 sm:top-4 sm:bottom-auto z-50 flex flex-col gap-2.5"
+    >
+      {toasts.map((toast) => (
         <Toast
           key={toast.id}
           message={toast.message}

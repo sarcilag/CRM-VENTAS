@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { CheckCircle2, XCircle, Info, AlertTriangle, X } from 'lucide-react'
 
 function Toast({ message, type = 'info', onClose }) {
   const onCloseRef = useRef(onClose)
-  
-  // Mantener la referencia actualizada
+
   useEffect(() => {
     onCloseRef.current = onClose
   }, [onClose])
@@ -11,34 +11,52 @@ function Toast({ message, type = 'info', onClose }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       onCloseRef.current()
-    }, 3000) // Auto-dismiss después de 3 segundos
+    }, 3400)
 
     return () => clearTimeout(timer)
-  }, []) // Sin dependencias - se ejecuta solo una vez al montar
+  }, [])
 
-  const typeStyles = {
-    success: 'bg-green-500 dark:bg-green-600 text-white',
-    error: 'bg-red-500 dark:bg-red-600 text-white',
-    info: 'bg-blue-500 dark:bg-blue-600 text-white',
-    warning: 'bg-yellow-500 dark:bg-yellow-600 text-white'
+  const accents = {
+    success: {
+      bar: 'bg-signal-emerald dark:bg-signal-emeraldDark',
+      icon: CheckCircle2,
+      iconClass: 'text-signal-emerald dark:text-signal-emeraldDark',
+    },
+    error: {
+      bar: 'bg-signal-rose dark:bg-signal-roseDark',
+      icon: XCircle,
+      iconClass: 'text-signal-rose dark:text-signal-roseDark',
+    },
+    info: {
+      bar: 'bg-vermilion dark:bg-vermilion-dark',
+      icon: Info,
+      iconClass: 'text-vermilion dark:text-vermilion-dark',
+    },
+    warning: {
+      bar: 'bg-signal-amber dark:bg-signal-amberDark',
+      icon: AlertTriangle,
+      iconClass: 'text-signal-amber dark:text-signal-amberDark',
+    },
   }
 
-  const icons = {
-    success: '✓',
-    error: '✗',
-    info: 'ℹ',
-    warning: '⚠'
-  }
+  const config = accents[type] || accents.info
+  const Icon = config.icon
 
   return (
-    <div className={`${typeStyles[type]} px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 min-w-[300px] animate-slide-in`}>
-      <span className="text-xl font-bold">{icons[type]}</span>
-      <p className="flex-1 text-sm font-medium">{message}</p>
-      <button 
+    <div
+      role="status"
+      className="relative overflow-hidden bg-paper-card dark:bg-obsidian-card border border-paper-border dark:border-obsidian-border text-ink dark:text-ink-light pl-4 pr-3 py-3 rounded-md shadow-lg flex items-center gap-3 min-w-[290px] max-w-sm animate-slide-in"
+    >
+      <span className={`absolute left-0 top-0 bottom-0 w-1 ${config.bar}`} aria-hidden="true" />
+      <Icon className={`w-4 h-4 shrink-0 ${config.iconClass}`} />
+      <p className="flex-1 text-xs font-medium leading-snug">{message}</p>
+      <button
+        type="button"
         onClick={onClose}
-        className="text-white hover:text-gray-200 font-bold text-lg"
+        aria-label="Cerrar notificación"
+        className="p-1 rounded text-ink-muted hover:text-ink dark:text-ink-lightMuted dark:hover:text-ink-light transition-colors"
       >
-        ×
+        <X className="w-3.5 h-3.5" />
       </button>
     </div>
   )
